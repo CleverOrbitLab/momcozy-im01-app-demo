@@ -7190,15 +7190,6 @@ button.im01-freeze-all,
   cursor: pointer;
 }
 
-.im01-quick-actions button:not([aria-current]):active {
-  background: var(--colors-family-soft);
-}
-
-.im01-quick-actions button[aria-current="page"] {
-  background: var(--colors-family-fill);
-  color: var(--colors-family-label);
-}
-
 .im01-quick-new span {
   display: grid;
   place-items: center;
@@ -7639,3 +7630,50 @@ button.im01-freeze-all,
 .recipe-browse-section + .recipe-browse-section {
   margin-block-start: var(--space-6);
 }
+
+/* IM01 overview and recipe actions */
+.im01-tools { display: flex; justify-self: end; }
+.im01-tools button {
+  display: grid; place-items: center; width: 38px; height: 44px;
+  background: transparent; border: none; color: var(--foreground); cursor: pointer;
+}
+.im01-tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.im01-recipes .recipe-library-search { margin-bottom: 14px; }
+.has-im01-quick-actions { --im01-quick-offset: 24px; }
+.im01-quick-actions {
+  inset-inline: 0; width: max-content; margin-inline: auto; padding: 0; border: none; border-radius: 28px;
+}
+.im01-quick-actions .im01-quick-new {
+  display: flex; align-items: center; gap: 5px; padding: 0 18px; min-height: 48px;
+  border-radius: 28px; background: var(--card); color: var(--colors-brands-family-700);
+  border: 1px solid var(--border);
+}
+.im01-quick-actions .im01-quick-new:active {
+  background: var(--colors-family-soft);
+}
+.im01-quick-new span { font: 24px/1 var(--font-sans); }
+.recipe-actions .button.primary { flex: 2; }
+.recipe-actions [aria-pressed="true"] { color: var(--colors-brands-family-700); }
+body:has(.recipe-actions, .im01-quick-actions, .flow-actions) .toast {
+  bottom: 108px;
+}
+.icecream-overview .im01-freeze-strip .im01-freeze-copy small {
+  font: var(--type-body-s-medium);
+}
+.icecream-overview .im01-freeze-strip .im01-freeze-recipe {
+  font: var(--type-body-s-regular);
+}
+.icecream-overview .im01-freeze-strip .im01-freeze-clock {
+  font: var(--type-title-l-emphasis);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.icecream-overview .im01-freeze-copy { min-width: 0; }
+.icecream-overview .im01-freeze-recipe {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .im01-tools button { width: 35px; }
+}
+.im01-tools [data-route="support"] { padding: 0; }
+.im01-tools [data-route="support"] svg { width: 24px; height: 24px; stroke-width: 1.5; }
