@@ -6,7 +6,7 @@ const demoStorage=demoTour?sessionStorage:localStorage;
 const account = demoTour?'B': sessionStorage.getItem("preview-A-account") === "B" ? "B" : "A";
 const STORAGE_KEY = demoTour?'im01-tour-'+demoTour+'-'+tourParams.get('run'):"review-v167-A" + (account === "B" ? "-B" : "");
 const accountSwitch = document.querySelector("#account-switch");
-accountSwitch.textContent = account==="A"?"示例数据":"空白账号";
+accountSwitch.textContent = account==="A"?"演示账号 A":"演示账号 B";
 accountSwitch.onclick = () => {
   sessionStorage.setItem("preview-A-account", account === "A" ? "B" : "A");
   location.replace(location.pathname + location.search + "#icecream-mine");
@@ -754,6 +754,7 @@ function freezeProgressButton(batch) {
 }
 
 function renderFreezeShelf() {
+  if(!state.deviceAdded)return "";
   const tasks = freezingTasks().filter((task) => task.freezeEndsAt > Date.now());
   const next = tasks[0];
   const progress = next ? `<div class="im01-freeze-strip">
@@ -1326,6 +1327,7 @@ ${overview()}`,
 
 function renderIcecreamMine() {
   const history = visibleMakingHistory();
+  const recordCount = filteredRecords('all').items.length;
   const madeCount = preparedRecipeIndexes(history).length;
   const activeCount = Object.keys(CUP_DEFINITIONS).filter((id) => hasManualFreeze(id) || getCupRuntime(id).status !== "available").length;
   return mobilePage({
@@ -1334,12 +1336,12 @@ function renderIcecreamMine() {
     back: "icecream",
     body: `
       <div class="card card-pad" style="display:flex;align-items:center;gap:12px">
-        <span class="notice-token">IM</span><div><h2 style="margin:0;font:var(--type-title-l-emphasis)">${T("我的冰淇淋机", "My ice cream maker")}</h2><p style="margin:4px 0 0;color:var(--muted-foreground);font:var(--type-body-s-regular)">${T(`${Object.keys(CUP_DEFINITIONS).length} 个实体杯 · ${history.length} 条制作记录`, `${Object.keys(CUP_DEFINITIONS).length} cups · ${history.length} making records`)}</p></div>
+        <span class="notice-token">IM</span><div><h2 style="margin:0;font:var(--type-title-l-emphasis)">${T("我的冰淇淋机", "My ice cream maker")}</h2><p style="margin:4px 0 0;color:var(--muted-foreground);font:var(--type-body-s-regular)">${T(`${Object.keys(CUP_DEFINITIONS).length} 个实体杯 · ${recordCount} 条制作记录`, `${Object.keys(CUP_DEFINITIONS).length} cups · ${recordCount} making records`)}</p></div>
       </div>
       <div class="section-block">${sectionHeading("杯子与制作", "Cups & making")}
         <div class="card card-pad stack compact">
           ${listRow("我的杯子", "My cups", `${Object.keys(CUP_DEFINITIONS).length} 个实体杯 · ${activeCount} 个使用中`, `${Object.keys(CUP_DEFINITIONS).length} cups · ${activeCount} in use`, "cups")}
-          ${listRow("制作记录", "Making records", `${history.length} 条记录`, `${history.length} records`, "records")}
+          ${listRow("制作记录", "Making records", `${recordCount} 条记录`, `${recordCount} records`, "records")}
         </div>
       </div>
       <div class="section-block">${sectionHeading("我的食谱", "My recipes")}
@@ -1505,7 +1507,7 @@ function beginOptionalTimer(){
  }
  preview.count++;persist()
  timerDraft={name:'',cup:''}
- if(group==='done'){group='all';sessionStorage.setItem(previewKey,group)}
+ if(group==='done'){group='all';sessionStorage.setItem(filterKey,group)}
  navigate('icecream')
  requestAnimationFrame(()=>app.querySelector('.ab-active')?.scrollIntoView({block:'center'}))
 }
@@ -3144,7 +3146,7 @@ function renderLogicPanel() {
     ["使用中的杯子可以删除或替换，其他杯子继续计时。","Delete or replace an active cup without stopping other cups."],
   ];
   const detailedLogic = {
-    icecream: [['方案一 · 单入口','Preview '+variant,[['默认最多显示 5 条，按冷冻状态查看完整记录。','Browse recent records and open the full history.'],['向下滚动至推荐食谱下方查看记录。点击顶部示例数据可切换账号。','Scroll past the recipes to see records.'],['冷冻计时无需选杯，计时结束后归档。','Manual timers do not require cups.']]]],
+    icecream: [['方案一 · 单入口','Preview '+variant,[['默认最多显示 5 条，按冷冻状态查看完整记录。','Browse recent records and open the full history.'],['向下滚动至推荐食谱下方查看记录。点击顶部演示账号可切换账号。','Scroll past the recipes to see records.'],['冷冻计时无需选杯，计时结束后归档。','Manual timers do not require cups.']]]],
     cups: [
       ["列表与入口", "LIST AND ACTIONS", [["一张列表显示全部杯子及各自状态。", "One list shows all cups and their current statuses."], ["页面顶部提供添加、冷冻计时和购买入口。点杯子进入详情，可查看历史、编辑或删除。", "Add, manual timer, and purchase actions are at the top. Open a cup to view its history, edit it, or delete it."]]],
       ["杯子状态", "CUP STATES", cupStates.map(([zh, en, detailZh, detailEn]) => [`${zh}：${detailZh}`, `${en}: ${detailEn}`])],
@@ -3275,6 +3277,10 @@ function renderControls() {
 }
 
 function render() {
+  if(!state.deviceAdded && ["icecream","icecream-mine","records","record-detail","freeze-countdown","freeze-tasks","cup-timer","make-recipe","make-portion"].includes(state.route)){
+    state.route="devices"
+    window.history.replaceState(null,"","#devices")
+  }
   activeConfirmation = null;
   if (state.route === "task-detail") state.route = cupTarget();
   if (!renderers[state.route]) state.route = "devices";
@@ -3956,6 +3962,7 @@ function activateElement(element) {
   }
   if (action === "add-device") {
     if(!state.deviceAdded){
+      clearIm01MakingData()
       tourStep=0
       state.deviceAdded=true
       saveState()
@@ -4328,6 +4335,10 @@ if (startNewBatchFromLink) {
 window.addEventListener("storage", event => {
   if (event.key !== STORAGE_KEY || !event.newValue) return;
   const data = JSON.parse(event.newValue);
+  if(data.deviceAdded!==state.deviceAdded){
+    location.reload()
+    return
+  }
   const fields = ["records","cupProfiles","cupTimers","batches","cupRuntime","lastCompletedRecipeIndex"];
   if (JSON.stringify(CUP_DEFINITIONS) === JSON.stringify(data.cupDefinitions) &&
       fields.every(k => JSON.stringify(state[k]) === JSON.stringify(data[k]))) return;
@@ -4347,7 +4358,8 @@ const tourKey=STORAGE_KEY+'-intro'
 let tourStep=0
 app.addEventListener('click',e=>{
  if(!e.target.closest('[data-remove-im01]'))return
- showConfirmationDialog({title:T('删除冰淇淋机 IM01？','Delete ice cream maker IM01?'),description:T('删除后，设备将从设备列表移除。已有计时会继续，重新添加后可查看原有记录。','The device will be removed from Devices. Timers will continue and records will be available when you add it again.'),confirmLabel:['删除','Delete'],variant:'danger',onConfirm:()=>{
+ showConfirmationDialog({title:T('删除冰淇淋机 IM01？','Delete ice cream maker IM01?'),description:T('删除设备将停止所有冷冻计时，并清除这台冰淇淋机的全部制作记录。重新添加后无法恢复。','All freezer timers will stop and all making records for this device will be permanently deleted.'),confirmLabel:['删除','Delete'],variant:'danger',onConfirm:()=>{
+ clearIm01MakingData()
  demoStorage.removeItem(tourKey)
  state.deviceAdded=false
  saveState()
@@ -4380,16 +4392,27 @@ function mountTour(){
  const panel=`<div class="intro-head"><h2 id="intro-title">${title}</h2><span>${tourStep+1} / ${entries.length}</span></div><p>${copy}</p>`
  overlay.innerHTML=`<div class="intro-focus"></div><div class="intro-box">${panel}<div class="intro-buttons">${end?'':`<button class="intro-skip">${T('跳过','Skip')}</button>`}<button class="button primary intro-next">${end?T('知道了','Got it'):T('下一步','Next')}</button></div></div>`
  const el=page.querySelector(sel),scroll=page.querySelector('.mobile-scroll')
- if(tourStep>=3){
-  scroll.scrollTop+=el.getBoundingClientRect().top-scroll.getBoundingClientRect().top-scroll.clientHeight*.28
+ if(!el){finish();return}
+ // The comparison page may have scrolled to history before the tour started.
+ if(tourStep<3)scroll.scrollTop=0
+ if(scroll.contains(el)){
+  const bounds=scroll.getBoundingClientRect()
+  const rect=el.getBoundingClientRect()
+  if(tourStep===3||rect.top<bounds.top||rect.bottom>bounds.bottom){
+   scroll.scrollTop+=rect.top-bounds.top-bounds.height*.28
+  }
  }
  const target=el.getBoundingClientRect(),r=overlay.getBoundingClientRect()
  const focus=overlay.querySelector('.intro-focus'),box=overlay.querySelector('.intro-box')
  Object.assign(focus.style,{left:target.left-r.left-4+'px',top:target.top-r.top-4+'px',width:target.width+8+'px',height:target.height+8+'px'})
- const above=target.bottom+box.offsetHeight+36>r.bottom
+ const above=target.bottom+box.offsetHeight+36>r.bottom && target.top-r.top>r.bottom-target.bottom
  box.classList.toggle('above',above)
- box.style.top=(above?target.top-20-box.offsetHeight:target.bottom+20)-r.top+'px'
+ box.style.maxHeight=Math.max(80,r.height-24)+'px'
+ if(box.scrollHeight>box.clientHeight)box.style.overflowY='auto'
+ const desired=(above?target.top-20-box.offsetHeight:target.bottom+20)-r.top
+ box.style.top=Math.max(12,Math.min(desired,r.height-box.offsetHeight-12))+'px'
  box.style.setProperty('--tip',Math.min(r.width-60,target.left-r.left+target.width/2-20)+'px')
+ if(end)focus.onclick=()=>{finish();el.querySelector('[data-choose]')?.click()}
  if(!end)overlay.querySelector('.intro-skip').onclick=finish
  const next=overlay.querySelector('.intro-next')
  next.onclick=()=>{if(end)return finish();tourStep++;draw()}
@@ -4399,7 +4422,7 @@ function mountTour(){
  demoStorage.setItem(tourKey,'done')
  overlay.remove()
  page.inert=false
- page.querySelector(entries[tourStep][0]).focus({preventScroll:true})
+ page.querySelector(entries[tourStep][0])?.focus({preventScroll:true})
  }
  overlay.onkeydown=e=>{if(e.key==='Escape')finish()}
  draw()
@@ -4412,28 +4435,39 @@ if(demoTour && !demoStorage.getItem(tourKey) && ['icecream','icecream-mine'].inc
 }
 
 const previewKey=STORAGE_KEY+'-timers', hour=3600000
-let group=sessionStorage.getItem(previewKey)
+const filterKey=demoTour?previewKey+'-filter':previewKey
+let group=sessionStorage.getItem(filterKey)
 if(!['live','done'].includes(group))group='all'
-const preview=JSON.parse(demoStorage.getItem(previewKey)||'null')||{manual:[],seen:[],count:3}
+const preview=JSON.parse(demoStorage.getItem(previewKey)||'null')||{manual:[],seen:[],count:0}
 function persist(){demoStorage.setItem(previewKey,JSON.stringify(preview))}
 function manual(id,name,end){
  return {manual:true,id,recipeZh:name,recipeEn:name,frozenAt:new Date(end-24*hour).toISOString(),freezeEndsAt:end,endedAt:new Date(end).toISOString()}
 }
-if(!demoStorage.getItem(previewKey)&&account==='A'){
- const base=new Date().setHours(0,0,0,0)
- const sample=(i,h)=>{
- const r=getRecipe(i),end=base+h*hour
- return {...manual('sample'+h,r.zh,end),manual:false,recipeEn:r.en,recipeIndex:i,program:r.program,portion:'500',ingredients:getRecipeIngredients('500',i),cupIds:[],status:h>0?'freezing':'ready',freezeDurationHours:24}}
- state.records=[sample(0,-7),sample(5,-56),sample(0,-87),sample(1,-140)]
- const active=sample(2,Math.floor((Date.now()-base)/hour)+10)
- delete active.endedAt
- state.batches[active.id]=active
- preview.manual=['蓝莓酸奶冰淇淋','海盐焦糖','草莓牛奶','周末试做'].map((name,i)=>manual('m'+i,name,base+[-5.5,-81,-101,-157][i]*hour))
- preview.manual.unshift(manual("trial-live","抹茶椰奶冰淇淋",base+(Math.floor((Date.now()-base)/hour)+6)*hour))
- preview.seen=[...preview.manual.slice(1),...state.records.slice(1)].map(x=>x.id)
+// The comparison page opens an already-added device, with no fabricated records.
+if(!demoTour && state.route==='icecream' && saved.deviceAdded===undefined){
+ state.deviceAdded=true
  saveState()
 }
 persist()
+// Start a device lifecycle without carrying over production history or active timers.
+function clearIm01MakingData(){
+ Object.assign(state,{
+  records:[],batches:{},cupTimers:{},cupRuntime:createCupRuntime(),
+  lastCompletedRecipeIndex:null,selectedBatchId:'',recordId:'',makingCupIds:[],
+  returnRoute:''
+ })
+ state.expandedRecordRecipes.clear()
+ freezeCompletionNotices.length=0
+ pending.clear()
+ timerDraft={name:'',cup:''}
+ Object.assign(preview,{manual:[],seen:[],count:0})
+ persist()
+ group='all'
+ sessionStorage.removeItem(filterKey)
+ navigationCurrent=null
+ navigationTrail=[]
+ navigationRestoring=false
+}
 const icon='<span class="ab-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M10 2.5h4M12 3v3m0 4v4l3 2m3-8 1.6-1.6"/></svg></span>'
 function filteredRecords(type){
  const now=Date.now()
@@ -4500,7 +4534,7 @@ document.addEventListener('click',e=>{
  if(d.seen)if(!preview.seen.includes(d.seen)){preview.seen.push(d.seen);persist()}
 
  if(d.filter)group=d.filter
- sessionStorage.setItem(previewKey,group)
+ sessionStorage.setItem(filterKey,group)
  if(d.timerChange){e.stopPropagation();return changeRunningTimer(el)}
  if(d.running){e.stopPropagation();return openRunningTimer(d.running)}
  if(d.filter){
@@ -4533,6 +4567,7 @@ if(matchMedia('(max-width:700px)').matches)document.body.classList.add('embedded
 if(location.search.includes('pair')){
  document.body.classList.add('embedded')
  function positionRecords(){
+ if(app.querySelector(".intro-mask"))return
  const s=app.querySelector('.mobile-scroll'),a=app.querySelector('.ab-section')
  if(s&&a){
  const bottom=[...s.querySelectorAll('.ab-section')].at(-1).getBoundingClientRect().bottom
@@ -4542,6 +4577,7 @@ if(location.search.includes('pair')){
  if(!demoTour)window.addEventListener('load',positionRecords)
  window.addEventListener('message',e=>{
  if(e.source!==parent)return
+ if(app.querySelector('.intro-mask'))return
  if(e.data==='records'||e.data==='top'){
  state.route='icecream';navigationTrail=[];app.querySelector('.ab-layer')?.remove();render()
  if(e.data==='records')positionRecords()
