@@ -7829,3 +7829,18 @@ body:has(.recipe-actions, .im01-quick-actions, .flow-actions) .toast {
 .intro-next{min-width:102px}
 .intro-mask .intro-box.above:before{top:auto;bottom:-6px}
 .intro-buttons .intro-next:only-child{margin-left:auto}
+
+.im01-quick-actions .im01-quick-new{background:#155646;color:white;border:none}
+.im01-quick-actions.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(356px,calc(100% - 32px));gap:12px;padding:0;background:transparent;box-shadow:none}
+.im01-quick-actions.dual button{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:28px;min-height:50px;padding:0 4px;font-size:15px;font-weight:600;background:#fff;color:#155646;border:1px solid #d5e4de;box-shadow:0 4px 14px #183c3221;cursor:pointer}
+.im01-quick-actions.dual button:active{background:#edf6f2}
+@media(max-width:350px){.im01-quick-actions.dual button{font-size:14px;gap:4px}}
+.sub{font-size:14px;margin:13px 0 8px 3px;color:#796573}.sub.live{color:#155646}
+.choice header{display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:600;margin-bottom:5px}
+.choice button{color:inherit;font:inherit;background:none;border:none;cursor:pointer}
+.choice header button{font-size:24px;color:#78646e}
+.choice section>button{display:grid;gap:6px;text-align:left;position:relative;background:#edf6f2;color:#155646;padding:18px 30px 18px 16px;border-radius:16px;font-size:16px}
+.choice section>button:last-child{background:#f7f3f1;color:#341e2b}
+.choice small{color:#695962;line-height:1.5;font-size:13px}
+.choice section>button:after{content:'›';position:absolute;right:16px;top:calc(50% - 14px);font-size:22px}
+.has-im01-quick-actions .mobile-scroll{padding-bottom:105px}
