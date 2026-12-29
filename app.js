@@ -45,11 +45,11 @@ const routes = [
   route("community", "app", "V1.1", "社区", "Community", "Momcozy APP → 社区", "Momcozy App → Community", "承接评论、成果分享与受控内容生态。", "Hosts comments, sharing, and moderated content."),
   route("mine", "app", "V1.0", "我的", "Me", "Momcozy APP → 我的", "Momcozy App → Me", "管理 Momcozy APP 全部个人、家庭与设备资产。", "Manages personal, household, and device assets across the Momcozy App."),
 
-  route("icecream", "device", "V1.0", "冰淇淋机详情", "Ice cream maker", "设备 → 冰淇淋机卡片 → 详情", "Devices → Ice cream maker card → Detail", "顶部展示冷冻进度，推荐食谱下方可查看制作历史。", "Freezing status appears at the top, with making history below recommended recipes."),
-  route("icecream-mine", "device", "V1.0", "冰淇淋机个人空间", "Ice cream maker · My", "设备 → 冰淇淋机详情 → 我的", "Devices → Ice cream maker → My", "仅聚合 IM01 相关的杯子、制作历史、食谱。", "Contains only cups, making history and recipes related to IM01."),
+  route("icecream", "device", "V1.0", "冰淇淋机详情", "Ice cream maker", "设备 → 冰淇淋机卡片 → 详情", "Devices → Ice cream maker card → Detail", "顶部展示冷冻进度，推荐食谱下方可查看制作记录。", "Freezing status appears at the top, with making history below recommended recipes."),
+  route("icecream-mine", "device", "V1.0", "冰淇淋机个人空间", "Ice cream maker · My", "设备 → 冰淇淋机详情 → 我的", "Devices → Ice cream maker → My", "仅聚合 IM01 相关的杯子、制作记录、食谱。", "Contains only cups, making history and recipes related to IM01."),
   route("tasks", "device", "V1.0", "全部当前任务", "Current tasks", "冰淇淋机详情 → 当前制作任务", "Ice cream maker → Current tasks", "按下一步动作排列所有活动批次。", "Orders active batches by the next required action."),
-  route("cups", "device", "V1.0", "我的杯子", "My cups", "冰淇淋机详情 → 我的杯子 → 管理", "Ice cream maker → My cups → Manage", "杯子的基础增删查改与制作历史入口。", "Basic cup management and access to cup history."),
-  route("cup-detail", "device", "V1.0", "杯子详情", "Cup detail", "杯子管理 → 选中杯子", "Cup management → Selected cup", "查看杯子基础资料与该杯制作历史。", "Shows basic cup details and making history for that cup."),
+  route("cups", "device", "V1.0", "我的杯子", "My cups", "冰淇淋机详情 → 我的杯子 → 管理", "Ice cream maker → My cups → Manage", "杯子的基础增删查改与制作记录入口。", "Basic cup management and access to cup history."),
+  route("cup-detail", "device", "V1.0", "杯子详情", "Cup detail", "杯子管理 → 选中杯子", "Cup management → Selected cup", "查看杯子基础资料与该杯制作记录。", "Shows basic cup details and making history for that cup."),
   route("cup-edit", "device", "V1.0", "编辑杯子", "Edit cup", "杯子管理 → 编辑杯子资料", "Cup management → Edit cup details", "仅编辑杯子名称与识别颜色。", "Edits only the cup name and identification color."),
 
   route("recipes", "recipe", "V1.0", "食谱分类", "Recipe categories", "冰淇淋机详情 → 全部食谱", "Ice cream maker → All recipes", "浏览食谱分类、我的收藏和我的制作。", "Browse recipe categories, favorites, and recipes you’ve made."),
@@ -60,13 +60,13 @@ const routes = [
   route("favorites", "recipe", "V1.0", "我的收藏", "Favorites", "我的 → 收藏", "Me → Favorites", "集中查看已收藏食谱。", "View saved recipes in one place."),
   route("recent", "recipe", "V1.0", "最近查看", "Recently viewed", "我的 → 最近查看", "Me → Recently viewed", "快速回到近期查看过的食谱。", "Quickly return to recently viewed recipes."),
 
-  route("make-ingredients", "making", "V1.0", "按食材找食谱", "Find recipes by ingredient", "IM01 → 新增制作", "IM01 → New batch", "根据已有食材匹配食谱。", "Match recipes using available ingredients."),
+  route("make-ingredients", "making", "V1.0", "按食材找食谱", "Find recipes by ingredient", "IM01 → 制作冰淇淋", "IM01 → New batch", "根据已有食材匹配食谱。", "Match recipes using available ingredients."),
   route("make-recipe", "making", "V1.0", "选择食谱", "Choose recipe", "制作流程 → 选择食谱", "Making flow → Choose recipe", "选择食谱并查看潜在过敏原提示。", "Choose a recipe and review its potential allergen notice."),
   route("make-portion", "making", "V1.0", "确认分量并备料", "Choose batch size & prepare", "制作流程 → 确认分量并备料", "Making flow → Choose batch size & prepare", "选分量、备料装杯，确认冷冻后立即计时。", "Choose a batch size, prepare and fill, then confirm to start the freezer timer."),
   route("freeze-tasks", "device", "V1.0", "冷冻任务", "Freezing batches", "顶部完成时间 → 全部冷冻任务", "Top freeze status → All freezing batches", "按预计到点时间查看各批次。", "View batches in order of their expected finish times."),
   route("freeze-countdown", "device", "V1.0", "批次状态", "Batch status", "制作任务 → 冷冻进度或到时指引", "Making task → Freezing or estimated ready", "作为活动任务状态页查看预计倒计时和下一步。", "Shows the countdown and next action as an active task status."),
 
-  route("records", "record", "V1.0", "制作记录", "Making records", "冰淇淋机详情/我的 → 制作记录", "Ice cream maker/Me → Records", "按时间或食谱查看冷冻到时的制作记录。", "Browse records of batches whose freezer timer ended, by time or recipe."),
+  route("records", "record", "V1.0", "制作记录", "Making records", "冰淇淋机详情/我的 → 制作记录", "Ice cream maker/Me → Records", "按冷冻状态查看食谱和自主冷冻记录。", "Browse recipes and timers by freezing status."),
   route("record-detail", "record", "V1.0", "制作记录详情", "Record detail", "制作记录 → 历史批次", "Records → Historical batch", "保留食谱版本和制作快照。", "Keeps the recipe version and batch snapshot."),
 
   route("support", "support", "V1.0", "设备助手", "Device assistant", "冰淇淋机详情 → 设备助手", "Ice cream maker → Device assistant", "常见使用问题、操作指引与人工客服。", "Common questions, operating guides, and support."),
@@ -90,7 +90,7 @@ const routes = [
 
   route("page-map", "delivery", "说明", "页面地图", "Page map", "交付范围与版本边界", "Delivery scope and version boundary", "全部页面与功能框架节点的对应关系。", "Mapping between every screen and the functional framework."),
   route("prepared-recipes", "recipe", "V1.0", "我做过的", "Recipes I’ve made", "我的 → 我做过的", "Me → Recipes I’ve made", "查看已计入制作次数的食谱。", "View recipes from batches counted as made."),
-  route("cup-timer", "device", "V1.0", "手动计时", "Manual timer", "我的 → 杯子管理 → 手动计时", "Me → Cup management → Manual timer", "为指定杯子开启 24 小时计时。", "Start a 24-hour timer for a selected cup."),
+  route("cup-timer", "device", "V1.0", "冷冻计时", "Manual timer", "我的 → 杯子管理 → 冷冻计时", "Me → Cup management → Manual timer", "开启 24 小时计时，可选择关联一个杯子。", "Start a 24-hour timer with an optional cup."),
   route("recipe-category-results", "recipe", "V1.0", "分类食谱", "Category recipes", "食谱分类 → 所选分类", "Recipe categories → Selected category", "查看所选分类下的全部匹配食谱。", "View every recipe in the selected category."),
 ];
 
@@ -171,7 +171,7 @@ if (saved.cupDefinitions) {
   Object.assign(CUP_DEFINITIONS, saved.cupDefinitions);
 }
 const state = {
-  route: window.location.hash.slice(1) || "devices",
+  route: window.location.hash.slice(1) || "icecream",
   lang: saved.lang === "en" ? "en" : "zh",
   theme: saved.theme === "dark" ? "dark" : "light",
   version: "all",
@@ -206,9 +206,6 @@ const state = {
   recipeSearchHistory: saved.recipeSearchHistory || [],
   records: saved.records || [],
   recordId: "",
-  recordHistoryView: "time",
-  recordHistoryOrder: "newest",
-  recordRecipeOrder: "most",
   expandedRecordRecipes: new Set(),
   deviceAdded: saved.deviceAdded ?? Boolean(saved.cupRuntime),
   memberId: "mia",
@@ -425,7 +422,7 @@ function refreshCupFreezeCountdowns(sendNotifications = true) {
       archiveFrozenBatch(batch);
       releaseBatch(batch, true);
       if (sendNotifications) notifyEnd(batch, batchDisplayName(batch));
-      if (state.route === "icecream") showToast("冷冻到时，指引已存入制作历史", "Timer ended. See history for the guide.");
+      if (state.route === "icecream") showToast("冷冻到时，指引已存入制作记录", "Timer ended. See history for the guide.");
       else if (state.route !== "freeze-countdown") freezeCompletionNotices.push(batch);
       changed = true;
     }
@@ -484,10 +481,15 @@ function refreshManualTimers(notify = true, sendNotifications = true) {
     if (!timer) continue;
     const justFinished = !timer.completedAt && timer.endsAt <= now;
     if (justFinished) {
-      // This belongs to the cup, never to recipe history. Starting a task replaces its runtime.
+      const key=linkedTimerKey(id,timer)
+      if(!timerStore.manual.some(r=>r.id===key)){
+        const m=manual(key,timer.name||cupDisplayName(id),timer.endsAt)
+        timerStore.manual.unshift({...m,cupName:timer.cupName||cupDisplayName(id)})
+        persist()
+      }
       state.cupRuntime[id] = { ...DEFAULT_CUP_RUNTIME, lastFreeze: { startedAt: timer.startedAt, endsAt: timer.endsAt } };
       delete state.cupTimers[id];
-      if (sendNotifications) notifyEnd({ ...timer, id }, cupDisplayName(id), true);
+      if (sendNotifications) notifyEnd({ ...timer, id }, timer.name || cupDisplayName(id), true);
       finished.push(cupDisplayName(id));
     }
     app.querySelectorAll(`[data-manual-timer="${id}"]`).forEach((element) => {
@@ -508,8 +510,8 @@ function refreshManualTimers(notify = true, sendNotifications = true) {
   saveState();
   if (!notify) return;
   if (activeConfirmation) activeConfirmation.refreshPending = true;
-  const selectedEnded = state.route === "cup-timer" || Boolean(app.querySelector(".last-freeze-layer"));
-  if (!activeConfirmation && (selectedEnded || ["devices", "icecream", "cups", "cup-detail", "icecream-mine", "tasks", "freeze-tasks"].includes(state.route))) {
+  const selectedEnded = state.route === "record-detail" || state.route === "cup-timer" || Boolean(app.querySelector(".last-freeze-layer"));
+  if (!activeConfirmation && (selectedEnded || ["devices", "icecream", "cups", "cup-detail", "icecream-mine", "tasks", "freeze-tasks","records"].includes(state.route))) {
     const top = app.querySelector(".mobile-scroll")?.scrollTop || 0;
     const left = app.querySelector("#overview-cups")?.scrollLeft || 0;
     render();
@@ -599,7 +601,7 @@ function renderAddDevice() {
   const productCard = (model, image) => `<button type="button" class="device-catalog-card" data-action="explore-device" data-value="${image}" aria-label="${T("了解", "Explore")} ${model}"><img src="./assets/figma/device-catalog/${image}.png" alt="" /><span>${model}</span></button>`;
   return mobilePage({
     titleZh: "添加设备", titleEn: "Add device", back: "devices",
-    pageClass: "add-device-catalog-page",
+    pageClass: "add-device-catalog-page", showFreezeShelf: state.deviceAdded,
     body: `<div class="nearby-device-card"><strong>${T("附近设备", "Nearby Devices")}</strong><p>${T("暂无附近可连接的设备", "No nearby devices available")}</p></div>
       <section class="device-catalog-section"><h2>${T("吸奶器", "Breast Pump")}</h2><div class="device-catalog-grid">${productCard("Q1", "q1")}${productCard("M5", "m5")}${productCard("M6", "m6")}${productCard("M6", "m6")}${productCard("M9 Pro", "m9-pro")}</div></section>
       <section class="device-catalog-section"><h2>${T("健身球", "Exercise Ball")}</h2><div class="device-catalog-grid">${productCard("MeggO", "meggo")}</div></section>
@@ -609,7 +611,7 @@ function renderAddDevice() {
 
 function renderAddIcecream() {
   return mobilePage({
-    titleZh: "添加设备", titleEn: "Add device", back: "add-device", pageClass: "im01-add-page",
+    titleZh: "添加设备", titleEn: "Add device", back: "add-device", pageClass: "im01-add-page", showFreezeShelf: state.deviceAdded,
     body: `${pageIntro("选择你的设备", "Choose your device", "冰淇淋机 IM01", "Ice cream maker IM01", "添加后即可查食谱、记录制作和管理杯子。", "Add it to find recipes, log batches, and manage cups.")}
       <div class="device-visual-card">${machineArt()}</div>
       <section class="section-block im01-feature-intro">
@@ -686,9 +688,9 @@ function freezingTasks() {
     .filter((id) => hasManualFreeze(id) && manualTimerRunning(id))
     .map((id) => ({
       manualCupId: id, cupIds: [id], freezeEndsAt: getManualTimer(id).endsAt,
-      recipeZh: "手动计时", recipeEn: "Manual timer",
+      recipeZh: getManualTimer(id).name||"冷冻计时", recipeEn:getManualTimer(id).name||"Manual timer",
     }));
-  return [...batches, ...manualTasks].sort((a, b) => a.freezeEndsAt - b.freezeEndsAt);
+  return [...batches,...manualTasks,...timerStore.manual.filter(r=>r.freezeEndsAt>Date.now())].sort((a, b) => a.freezeEndsAt - b.freezeEndsAt);
 }
 
 function batchDisplayName(batch) {
@@ -701,6 +703,7 @@ function batchCupLabel(batch) {
 }
 
 function freezeTaskRoute(batch) {
+  if(batch.manual)return `data-running="${batch.id}"`;
   if (batch.manualCupId) return `data-route="cup-timer" data-timer-cup="${escapeHtml(batch.manualCupId)}"`;
   return `data-route="freeze-countdown" data-batch-id="${escapeHtml(batch.id)}"`;
 }
@@ -734,13 +737,7 @@ function deviceCurrentBatchPreview() {
 }
 
 function freezeProgressButton(batch) {
-  if (state.route === "icecream") {
-    const cups = recordCupIds(batch).length ? batchCupLabel(batch) + " · " : "";
-    return `<button type="button" class="im01-freeze-next" ${freezeTaskRoute(batch)}>
-      <span class="im01-freeze-copy"><small>${T("冷冻中", "Freezing")}</small><span class="im01-freeze-recipe">${escapeHtml(cups + batchDisplayName(batch))}</span></span>
-      ${freezeClock(batch)}
-    </button>`;
-  }
+  const cups = state.route === "icecream" && recordCupIds(batch).length ? batchCupLabel(batch) + " · " : "";
   const finishTime = new Date(batch.freezeEndsAt);
   return `<button type="button" class="im01-freeze-next" ${freezeTaskRoute(batch)}>
     <span class="im01-freeze-copy"><small>${T("预计冷冻完成", "Expected freeze end")}</small><span class="im01-freeze-recipe">${escapeHtml(batchDisplayName(batch))}</span></span>
@@ -749,6 +746,7 @@ function freezeProgressButton(batch) {
 }
 
 function renderFreezeShelf() {
+  if(!state.deviceAdded)return "";
   const tasks = freezingTasks().filter((task) => task.freezeEndsAt > Date.now());
   const next = tasks[0];
   const progress = next ? `<div class="im01-freeze-strip">
@@ -776,12 +774,25 @@ function updateFreezeShelf() {
   if (deviceNotice) deviceNotice.innerHTML = renderFreezeNotice();
 }
 
-function im01QuickActions() {
-  return `<nav class="im01-quick-actions" aria-label="${T("冰淇淋机快捷入口", "Ice cream maker shortcuts")}">
-    <button type="button" class="im01-quick-new" data-action="new-batch"><span aria-hidden="true">+</span>${T("新增制作", "New batch")}</button>
-  </nav>`;
+function im01QuickActions(){
+ return `<nav class="im01-quick-actions"><button class="im01-quick-new" data-choose><span aria-hidden="true">＋</span>${T("制作冰淇淋","Make ice cream")}</button></nav>`
 }
-
+document.addEventListener('click',e=>{
+ const target=e.target
+ if(target.closest('[data-choose]')){
+  e.stopPropagation()
+  const layer=document.createElement('div')
+  layer.className='ab-layer choice'
+  layer.innerHTML=`<section class="ab-sheet" role="dialog" aria-label="${T('制作冰淇淋','Make ice cream')}" >
+  <header>${T('制作冰淇淋','Make ice cream')}<button aria-label="${T('关闭','Close')}" data-close>×</button></header>
+  <button data-action="new-batch"><b>${T('按食谱制作','Use a recipe')}</b><small>${T('先选择食材，再从匹配的食谱中挑选一款','Select ingredients, then choose a matching recipe.')}</small></button>
+  <button data-newtimer><b>${T('开始冷冻','Start freezing')}</b><small>${T('已备好食材，填写冰淇淋名称后开始 24 小时计时','Mixture ready? Name it and start a 24-hour timer.')}</small></button>
+  </section>`
+  app.querySelector('.mobile-page').append(layer)
+  layer.querySelector('[data-close]').focus()
+ }else if(target.matches('.choice')||target.closest('[data-close]'))target.closest('.choice')?.remove()
+},true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')app.querySelector('.choice')?.remove()})
 function sectionHeading(zh, en, actionZh = "", actionEn = "", target = "") {
   return `<div class="section-heading"><h3>${T(zh, en)}</h3>${actionZh ? `<button type="button" ${target ? `data-route="${target}"` : ""}>${T(actionZh, actionEn)}</button>` : ""}</div>`;
 }
@@ -844,7 +855,7 @@ function manageCupRow(id) {
     <span class="manage-cup-copy">
       <strong>${escapeHtml(cup.name)}</strong>
       <small>${T(cup.colorLabelZh, cup.colorLabelEn)}</small>
-      ${timer ? `<small>${T("手动计时", "Manual timer")} · <span data-manual-timer="${escapeHtml(id)}">${manualTimerDisplay(timer)}</span></small>` : ""}
+      ${timer ? `<small>${T("冷冻计时", "Manual timer")} · <span data-manual-timer="${escapeHtml(id)}">${manualTimerDisplay(timer)}</span></small>` : ""}
     </span>
     ${cupStatusPill(id)}
     <span class="chevron" aria-hidden="true">›</span>
@@ -1189,9 +1200,9 @@ function showManualSummary(trigger, id = trigger.dataset.lastManual) {
   layer.dataset.origin = state.route;
   layer.classList.toggle("is-running", Boolean(timer));
   layer.innerHTML = `<section class="manual-summary" role="dialog" aria-modal="true" aria-labelledby="manual-summary-title">
-    <header><h2 id="manual-summary-title">${timer ? T("手动计时","Manual timer") : T("上次冷冻记录","Last freeze")}</h2>
+    <header><h2 id="manual-summary-title">${timer ? T("冷冻计时","Manual timer") : T("上次冷冻记录","Last freeze")}</h2>
       <button type="button" class="summary-close" aria-label="${T("关闭","Close")}">×</button></header>
-    <div class="summary-cup" style="--cup-color:${color}"><span class="cup-dot"></span><b>${escapeHtml(name)}</b><small>${T("手动计时","Manual timer")}</small>
+    <div class="summary-cup" style="--cup-color:${color}"><span class="cup-dot"></span><b>${escapeHtml(name)}</b><small>${T("冷冻计时","Manual timer")}</small>
       ${timer ? cupStatusPill(id) : ""}</div>
     ${timer ? `<div class="timer-hero">${T("剩余时间","Time remaining")}
       <strong data-manual-timer="${id}">${manualTimerDisplay(timer)}</strong>
@@ -1202,7 +1213,7 @@ function showManualSummary(trigger, id = trigger.dataset.lastManual) {
       <div>${timer ? T("预计结束","Expected end") : T("冷冻结束","Ended")}<b>${formatCompactTime(last.endsAt)}</b></div>
     </div>
     <div class="summary-duration">${T("计时时长","Duration")}<b>${T("24 小时","24 hours")}</b></div>
-    ${timer ? `<button type="button" class="manual-guide" data-action="open-support-guide" data-value="5">${T("查看通用上机指引","View machine guide")}　›</button>
+    ${timer ? `
       <div class="manual-actions">
         <button type="button" class="button secondary" data-action="clear-manual-timer">${T("取消计时","Cancel timer")}</button>
         <button type="button" class="button secondary" data-action="restart-manual-timer">${T("重新开始","Restart")}</button>
@@ -1246,7 +1257,7 @@ function confirmManualChange(layer, trigger) {
       if (timer !== getManualTimer(id) || !manualTimerRunning(id)) return refreshManualTimers();
       const top = app.querySelector(".mobile-scroll")?.scrollTop || 0;
       const left = app.querySelector("#overview-cups")?.scrollLeft || 0;
-      if (restart) startManualTask(id);
+      if (restart) {startManualTask(id); Object.assign(state.cupTimers[id],{name:timer.name,cupName:timer.cupName});}
       else {
         closeManualSummary(layer);
         delete state.cupTimers[id];
@@ -1261,7 +1272,7 @@ function confirmManualChange(layer, trigger) {
 
 function overviewCupCard(id) {
   const { name, color, runtime } = getCupProfile(id);
-  const recipe = hasManualFreeze(id) ? T("手动计时", "Manual timer") : runtime.status !== "available" ? T(runtime.recipeZh, runtime.recipeEn) : "";
+  const recipe = hasManualFreeze(id) ? T("冷冻计时", "Manual timer") : runtime.status !== "available" ? T(runtime.recipeZh, runtime.recipeEn) : "";
   const [actionZh, actionEn] = cupAction(id);
   return `<article class="card cup-card" style="--cup-color:${color}" data-route-card="${cupTarget(id)}" data-cup="${id}" tabindex="0">
     <div class="cup-card-header"><span class="cup-dot" aria-hidden="true"></span><h3>${escapeHtml(name)}</h3>${recipe ? `<p class="cup-recipe-name">${escapeHtml(recipe)}</p>` : ""}</div>
@@ -1302,31 +1313,13 @@ function renderIcecream() {
     </button>
         ${recipeResultCards(BATCH_RECIPE_SUGGESTIONS.map((_, index) => getRecipe(index)))}
       </section>
-      <section class="section-block">
-        ${sectionHeading("制作历史", "Making history", "查看更多", "View more", "records")}
-        <div class="card card-pad stack compact">
-          ${history.length ? history.slice(0, 2).map((record) => recordListCard(record, counts)).join("") : `<p class="result-summary">${T("按食谱制作并完成冷冻后，记录会显示在这里。", "Recipe batches appear here after freezing.")}</p>`}
-        </div>
-      </section>
-      <section class="section-block">
-        <div class="section-heading">
-          <h3>${T("我的杯子", "My cups")}</h3>
-          <div class="cup-heading-actions">
-            <button type="button" data-route="cup-timer">${T("手动计时", "Manual timer")}</button>
-            <button type="button" data-route="cups">${T("管理", "Manage")}</button>
-          </div>
-        </div>
-        <div class="cup-carousel">
-          <div class="cup-grid" id="overview-cups">${Object.keys(CUP_DEFINITIONS).map(overviewCupCard).join("") || button("添加杯子","Add cup","cups","secondary")}</div>
-          <button class="cup-carousel-arrow is-previous" type="button" data-cup-direction="-1" aria-label="${T("上一个杯子", "Previous cup")}" aria-controls="overview-cups" disabled><span aria-hidden="true">‹</span></button>
-          <button class="cup-carousel-arrow is-next" type="button" data-cup-direction="1" aria-label="${T("下一个杯子", "Next cup")}" aria-controls="overview-cups" disabled><span aria-hidden="true">›</span></button>
-        </div>
-      </section>`,
+${overview()}`,
   });
 }
 
 function renderIcecreamMine() {
   const history = visibleMakingHistory();
+  const recordCount = filteredRecords('all').items.length;
   const madeCount = preparedRecipeIndexes(history).length;
   const activeCount = Object.keys(CUP_DEFINITIONS).filter((id) => hasManualFreeze(id) || getCupRuntime(id).status !== "available").length;
   return mobilePage({
@@ -1335,12 +1328,12 @@ function renderIcecreamMine() {
     back: "icecream",
     body: `
       <div class="card card-pad" style="display:flex;align-items:center;gap:12px">
-        <span class="notice-token">IM</span><div><h2 style="margin:0;font:var(--type-title-l-emphasis)">${T("我的冰淇淋机", "My ice cream maker")}</h2><p style="margin:4px 0 0;color:var(--muted-foreground);font:var(--type-body-s-regular)">${T(`${Object.keys(CUP_DEFINITIONS).length} 个实体杯 · ${history.length} 条制作记录`, `${Object.keys(CUP_DEFINITIONS).length} cups · ${history.length} making records`)}</p></div>
+        <span class="notice-token">IM</span><div><h2 style="margin:0;font:var(--type-title-l-emphasis)">${T("我的冰淇淋机", "My ice cream maker")}</h2><p style="margin:4px 0 0;color:var(--muted-foreground);font:var(--type-body-s-regular)">${T(`${Object.keys(CUP_DEFINITIONS).length} 个实体杯 · ${recordCount} 条制作记录`, `${Object.keys(CUP_DEFINITIONS).length} cups · ${recordCount} making records`)}</p></div>
       </div>
       <div class="section-block">${sectionHeading("杯子与制作", "Cups & making")}
         <div class="card card-pad stack compact">
           ${listRow("我的杯子", "My cups", `${Object.keys(CUP_DEFINITIONS).length} 个实体杯 · ${activeCount} 个使用中`, `${Object.keys(CUP_DEFINITIONS).length} cups · ${activeCount} in use`, "cups")}
-          ${listRow("制作记录", "Making records", `${history.length} 条记录`, `${history.length} records`, "records")}
+          ${listRow("制作记录", "Making records", `${recordCount} 条记录`, `${recordCount} records`, "records")}
         </div>
       </div>
       <div class="section-block">${sectionHeading("我的食谱", "My recipes")}
@@ -1349,14 +1342,15 @@ function renderIcecreamMine() {
           ${listRow("我做过的", "Recipes I’ve made", `${madeCount} 个食谱`, `${madeCount} recipes`, "prepared-recipes")}
           ${listRow("最近查看", "Recently viewed", `${state.recentRecipes.length} 个食谱`, `${state.recentRecipes.length} recipes`, "recent")}
         </div>
-      </div>`,
+      </div> 
+      <button type="button" class="setup-remove" data-remove-im01>${T('删除设备','Delete device')}</button>`,
   });
 }
 
 function freezingBatchRows() {
   return freezingTasks().map((batch) => `<button class="current-batch-row im01-freeze-list-row" type="button" ${freezeTaskRoute(batch)}>
-    <span class="current-batch-copy"><strong>${escapeHtml(batchDisplayName(batch))}</strong><small>${escapeHtml(batchCupLabel(batch))}</small></span>
-    ${freezeClock(batch)}<span class="current-batch-chevron" aria-hidden="true">›</span>
+    <span class="current-batch-copy"><strong class="task-title"><span>${escapeHtml(batchDisplayName(batch))}</span><em>${T("冷冻中","Freezing")}</em></strong><small>${T("预计冷冻完成","Expected freeze end")} ${formatCompactTime(batch.freezeEndsAt)}</small></span>
+    <span class="current-batch-chevron" aria-hidden="true">›</span>
   </button>`).join("");
 }
 
@@ -1398,7 +1392,7 @@ function renderCups() {
       <div class="im01-cup-toolbar">
         <p class="cup-list-summary">${T(`共 ${cupIds.length} 个杯子`, `${cupIds.length} ${cupIds.length === 1 ? "cup" : "cups"}`)}</p>
         <div class="im01-cup-tools">
-          ${button("手动计时", "Manual timer", "cup-timer", "secondary")}
+          ${button("冷冻计时", "Manual timer", "cup-timer", "secondary")}
           <a class="button secondary" href="https://momcozy.com/search?q=IM01&amp;type=product" rel="noopener noreferrer" target="_blank">${T("购买杯子 ↗","Buy cups ↗")}</a>
         </div>
       </div>
@@ -1435,8 +1429,8 @@ function renderCupDetail() {
       </article>
       <div class="metadata-grid cup-history-count"><div class="meta-item"><span>${T("制作记录", "Making records")}</span><strong>${history.length}</strong></div></div>
       ${currentTask ? `<div class="section-block">${sectionHeading("当前任务", "Current task")}<div class="card card-pad">${currentTask}</div></div>` : ""}
-      ${getManualTimer(state.cup) ? `<div class="section-block">${button("查看手动计时", "View manual timer", "cup-timer", "secondary", true, `data-timer-cup="${escapeHtml(state.cup)}"`)}</div>` : ""}
-      <div class="section-block">${sectionHeading("制作历史", "Making history")}
+      ${getManualTimer(state.cup) ? `<div class="section-block">${button("查看冷冻计时", "View manual timer", "cup-timer", "secondary", true, `data-timer-cup="${escapeHtml(state.cup)}"`)}</div>` : ""}
+      <div class="section-block">${sectionHeading("制作记录", "Making history")}
         <div class="stack">${history.map((record) => recordListCard(record, counts)).join("") || `<div class="card card-pad"><p class="result-summary">${T("该杯暂无已保存记录", "No saved records for this cup")}</p></div>`}</div>
       </div>
       <div class="sticky-actions"><div class="button-row">
@@ -1446,34 +1440,114 @@ function renderCupDetail() {
   });
 }
 
-function renderCupTimer() {
-  if (!Object.keys(CUP_DEFINITIONS).length) return mobilePage({titleZh:"我的杯子",titleEn:"My cups",back:"icecream",body:`<div class="card empty-state"><p>${T("请先添加一个杯子","Add a cup first")}</p>${button("添加杯子","Add cup","","primary",true,'data-action="add-cup"')}</div>`});
-  const selectedId = state.timerCup;
-  const timer = getManualTimer(selectedId);
-  const now = Date.now();
-  const finished = timer && (timer.completedAt || timer.endsAt <= now);
+let timerDraft={name:'',cup:''}
+function cupBusy(id){
+ return !CUP_DEFINITIONS[id] || !!getManualTimer(id) || getCupRuntime(id).status!=='available'
+}
+function defaultTimerName(){
+ return T('自制冰淇淋 ','Homemade ')+(timerStore.count+1)
+}
+function renderCupTimer(view=null){
+ const finished=view?.finishedId
+ const linked=view?.cup?getCupProfile(view.cup):null
+ const ids=Object.keys(CUP_DEFINITIONS)
+ const cards=ids.map(id=>{
+  const cup=getCupProfile(id),busy=cupBusy(id),selected=timerDraft.cup===id&&!busy
+  const label=busy?T(cupStatus(id).zh,cupStatus(id).en):T(cup.colorLabelZh,cup.colorLabelEn)
+  return `<button type="button" class="${selected?'is-selected':''}" data-pick="${escapeHtml(id)}" aria-pressed="${selected}" ${busy?'disabled':''}><span class="cup-selector-dot" style="--cup-color:${cup.color}"></span><strong>${escapeHtml(cup.name)}</strong><small>${escapeHtml(label)}</small></button>`
+ }).join('')
+ return mobilePage({
+  titleZh:view?'冷冻详情':'开始冷冻计时',titleEn:'Manual timer',back:'icecream',pageClass:'cup-timer-page',showFreezeShelf:false,
+  footerClass:'flow-actions',footerActions:finished?
+   button('查看上机指引','View machine guide','','primary',true,`data-seen="${escapeHtml(finished)}" data-action="open-support-guide" data-value="5"`):view?
+   button('取消计时','Cancel timer','','secondary',false,'data-timer-change="cancel"')+
+   button('重新开始','Restart','','primary',false,'data-timer-change="restart"'):button('开始','Start','','primary',true,'data-start-timer'),
+  body:`<section class="timer-setup">
+   <label for="timer-name">${T('冰淇淋名称','Ice cream name')}</label>
+   <input id="timer-name" autocomplete="off" maxlength="24" ${view?'readonly':''} value="${escapeHtml(view?view.name:timerDraft.name)}" placeholder="${T('例如：蓝莓酸奶冰淇淋','e.g. Blueberry yogurt')}" >
+  </section>
+  ${view?`<section class="section-block">
+    ${sectionHeading("关联杯子","Linked cup")}
+    ${linked||view.cupName?`<div class="cup-selector timer-cup-selector"><div class="timer-linked">${linked?`<span class="cup-selector-dot" style="--cup-color:${linked.color}"></span>`:''}<strong>${escapeHtml(view.cupName||linked.name)}</strong>${linked?`<small>${escapeHtml(T(linked.colorLabelZh,linked.colorLabelEn))}</small>`:''}</div></div>`:`<div class="timer-unlinked">${T("未关联杯子","No cup linked")}</div>`}
+  </section>`:`<section class="section-block">
+    <div class="section-heading"><h3>${T('选择杯子','Choose cup')}<span class="optional-label">${T('（选填）',' (optional)')}</span></h3></div>
+    ${cards?'<div class="cup-selector timer-cup-selector">'+cards+'</div>':''}
+    <p class="timer-hint">${!ids.length?T('暂无杯子，可直接开始计时。','No cups yet. Start without a cup.'):ids.every(cupBusy)?T('杯子均在使用中，可直接开始计时。','All cups are busy. Start without a cup.'):T('不选杯子也可以开始计时。再次点击已选杯子可取消选择。','Start without a cup, or tap a selected cup again to deselect it.')}</p>
+  </section>`}
+  <section class="card card-pad section-block timer-estimate">
+    ${view?`<div class="ingredient-row batch-summary-row"><span>${T('冷冻开始时间','Freeze start')}</span><span>${formatCompactTime(view.start)}</span></div>`:''}
+    <div class="ingredient-row batch-summary-row"><span>${T('冷冻时长','Duration')}</span><span>${T('24 小时','24 hours')}</span></div>
+    <div class="ingredient-row batch-summary-row"><span>${finished?T('冷冻结束时间','Freeze end'):T('预计冷冻完成','Expected end')}</span><span ${view?'':'data-estimate'}>${formatCompactTime(view?view.end:Date.now()+FREEZE_MS)}</span></div>
+  </section>
+  <div class="alert info section-block">${finished?T('上机前请确认食材已完全冻实。','Check that the mixture is fully frozen before processing.'):T('计时结束后，可在制作记录中查看上机指引。上机前请确认食材已完全冻实。','Find the guide in your timer history when the timer ends. Check that the mixture is fully frozen before processing.')}</div>`
+ })
+}
+app.addEventListener('input',e=>{if(e.target.id==='timer-name')timerDraft.name=e.target.value})
+function beginOptionalTimer(){
+ const id=timerDraft.cup
+ if(id&&cupBusy(id)){
+  timerDraft.cup='';repaint();showToast('该杯不可用，请重新选择或直接开始','Cup unavailable. Choose again or start without a cup.');return
+ }
+ const name=timerDraft.name.trim()||defaultTimerName()
+ if(id){
+   startManualTask(id)
+   Object.assign(state.cupTimers[id],{name,cupName:getCupProfile(id).name})
+   saveState()
+ }else{
+   requestTimerPermission()
+   timerStore.manual.unshift(manual('timer'+Date.now(),name,Date.now()+FREEZE_MS))
+   pending.add(timerStore.manual[0].id)
+ }
+ timerStore.count++;persist()
+ timerDraft={name:'',cup:''}
+ if(group==='done'){group='all';sessionStorage.setItem(filterKey,group)}
+ navigate('icecream')
+ requestAnimationFrame(()=>app.querySelector('.ab-active')?.scrollIntoView({block:'center'}))
+}
 
-  const cupPicker = `<div class="section-block">${sectionHeading("选择杯子", "Choose cup")}<div class="cup-selector timer-cup-selector">
-        ${Object.keys(CUP_DEFINITIONS).map((id) => {
-          const cup = getCupProfile(id);
-          const cupTimer = getManualTimer(id);
-          const selected = id === selectedId;
-          const label = cupTimer || cup.runtime.status !== "available" ? T(cupStatus(id).zh, cupStatus(id).en) : T(cup.colorLabelZh, cup.colorLabelEn);
-          return `<button type="button" class="${selected ? "is-selected" : ""}" data-action="select-timer-cup" data-value="${id}" aria-pressed="${selected}"><span class="cup-selector-dot" style="--cup-color:${cup.color}"></span><strong>${escapeHtml(cup.name)}</strong><small data-timer-cup-status="${id}">${label}</small></button>`;
-        }).join("")}
-      </div></div>`;
-  return mobilePage({
-    titleZh: "手动计时", titleEn: "Manual timer", back: "cups", pageClass: "cup-timer-page",
-    footerClass: "flow-actions",
-    footerActions: timer && !finished
-      ? button("查看计时","View timer","","primary",true,`data-timer-cup="${selectedId}"`)
-      : button("完成", "Done", "", "primary", true, 'data-action="save-manual-timer"'),
-    body: `${pageIntro("我的杯子", "My cups", "为杯子单独计时", "Time a cup separately", "冷冻倒计时固定为 24 小时。", "The freeze timer is fixed at 24 hours.")}
-      ${cupPicker}
-      ${timer ? `<div class="timer-status section-block"><span data-timer-remaining-label ${finished ? "hidden" : ""}>${T("冷冻倒计时", "Freeze countdown")}</span><strong data-manual-timer="${selectedId}">${manualTimerDisplay(timer, now)}</strong><small>${T("开始于", "Started")} ${formatCompactTime(timer.startedAt)}</small></div>` : ""}
-      <div class="alert info section-block"><strong>${T("手动冷冻","Manual freezing")}</strong>${T("到时自动释放杯子，不计入制作历史。上机前请确认食材已完全冻实。","The cup is released automatically. No history entry is created. Check that the mixture is fully frozen.")}</div>
-      ${button("查看通用上机指引", "View machine guide", "", "ghost", true, 'data-action="open-support-guide" data-value="5"')}`,
-  });
+function linkedTimerKey(id,t){return t.recordKey||'linked-'+id+'-'+t.startedAt}
+function runningTimer(key){
+ const r=timerStore.manual.find(x=>x.id===key&&x.freezeEndsAt>Date.now())
+ if(r)return {name:r.recipeZh,start:Date.parse(r.frozenAt),end:r.freezeEndsAt,source:r}
+ for(const id of Object.keys(CUP_DEFINITIONS)){
+  const t=getManualTimer(id)
+  if(t&&linkedTimerKey(id,t)===key&&manualTimerRunning(id)){
+   return {name:t.name||cupDisplayName(id),cup:id,start:t.startedAt,end:t.endsAt,source:t}
+  }
+ }
+}
+function openRunningTimer(key){
+ state.recordId=key
+ if(state.route==='record-detail')render()
+ else navigate('record-detail')
+}
+function changeRunningTimer(trigger){
+ const key=state.recordId,t=runningTimer(key)
+ if(!t)return repaint()
+ const restart=trigger.dataset.timerChange==='restart'
+ showConfirmationDialog({
+  trigger,variant:restart?'primary':'danger',
+  title:restart?T('重新开始计时？','Restart timer?'):T('取消计时？','Cancel timer?'),
+  description:restart?T('将从现在起重新计时 24 小时，原计时进度不保留。','A new 24-hour timer will replace the current one.'):T('计时将停止，不会生成记录。'+(t.cup?'关联杯子将恢复空闲。':''),'The timer will stop without saving a record.'+(t.cup?' The cup will be released.':'')),
+  dismissLabel:['继续计时','Keep timer'],confirmLabel:restart?['重新开始','Restart']:['确认取消','Cancel timer'],
+  onConfirm(){
+   const current=runningTimer(key)
+   if(!current||current.source!==t.source||current.start!==t.start){refreshManualTimers();repaint();return}
+   if(t.cup){
+    if(restart){
+     const now=Date.now()
+     Object.assign(t.source,{recordKey:key,startedAt:now,endsAt:now+FREEZE_MS})
+    }else delete state.cupTimers[t.cup]
+    saveState()
+   }else{
+    if(restart)Object.assign(t.source,manual(key,t.name,Date.now()+FREEZE_MS))
+    else {pending.delete(key);timerStore.manual=timerStore.manual.filter(r=>r!==t.source)}
+    persist()
+   }
+   if(restart){repaint();showToast('已重新开始计时','Timer restarted')}
+   else{state.recordId='';returnToPrevious('icecream');showToast('已取消计时','Timer cancelled')}
+  }
+ })
 }
 
 function renderCupEdit() {
@@ -2478,16 +2552,12 @@ function renderFreezeBatchSummary(batch, recipe) {
   ${ingredients.length ? `<section class="section-block">${sectionHeading("食材用量", "Ingredients")}<div class="card card-pad">${recipeIngredientRows(ingredients)}</div></section>` : ""}`;
 }
 
-function renderMvpBatchStatus() {
-  const batch = currentFreezeBatch();
+function renderMvpBatchStatus(batch = currentFreezeBatch(), historyView = false) {
   if (!batch) return renderers.icecream();
   const ready = batch.status === "ready";
   const freezing = batch.status === "freezing";
   const durationHours = Number.isFinite(batch.freezeDurationHours) ? batch.freezeDurationHours : DEFAULT_FREEZE_HOURS;
-  const freezeTime = ready
-    ? batch.endedAt || (Number.isFinite(batch.freezeEndsAt) ? new Date(batch.freezeEndsAt).toISOString() : "")
-    : batch.frozenAt;
-  const freezeTimeLabel = ready ? T("冷冻结束时间", "Freezing end time") : T("冷冻开始时间", "Freezing start time");
+  const endTime = batch.freezeEndsAt ?? batch.endedAt;
   const recipeIndex = recordedRecipeIndex(batch);
   const batchRecipe = recipeIndex >= 0 ? getRecipe(recipeIndex) : null;
   const recipe = batchRecipe || getRecipe(state.batchRecipeIndex);
@@ -2495,15 +2565,18 @@ function renderMvpBatchStatus() {
     ...MAKING_PAGE,
     back: "icecream", pageClass: "make-flow-page freeze-status-page",
     footerClass: "flow-actions",
-    footerActions: `${freezing ? button("取消冷冻","Cancel freezing","","secondary",false,'data-action="cancel-recipe"') : ""}${button("返回设备详情","Back to device","icecream","primary",!freezing)}`,
+    footerActions: historyView ? `${button("按此食谱再做一次","Make again","","primary",false,`data-action="remake-record" data-value="${escapeHtml(batch.id)}"`)}` : `${freezing ? button("取消冷冻","Cancel freezing","","secondary",false,'data-action="cancel-recipe"') : ""}${button("返回设备详情","Back to device","icecream","primary",!freezing)}`,
     body: `${stepper(2, MAKING_STEPS.length)}
       <section class="section-block">
         ${sectionHeading("冷冻进度", "Freezing progress")}
         <article class="card card-pad batch-freeze-status">
-          ${freezeTime ? `<p class="batch-freeze-confirmed"><span>${freezeTimeLabel}</span><time datetime="${escapeHtml(freezeTime)}">${escapeHtml(formatCompactTime(freezeTime))}</time></p>` : ""}
-          ${freezing ? `<p class="freeze-status-label"><span>${T("冷冻倒计时", "Freeze countdown")}</span><span class="freeze-total-duration">${T(`总时长 ${durationHours} 小时`, `Total: ${durationHours} hours`)}</span></p>` : ""}
-          ${freezing ? `<h2 class="freeze-status-title freeze-clock" data-batch-freeze-countdown="${escapeHtml(batch.id)}">${formatCupFreezeRemaining(batch)}</h2>` : `<h2 class="freeze-status-title">${T(ready ? "冷冻时间已到" : "尚未开始冷冻", ready ? "Freeze timer ended" : "Freezing has not started")}</h2>`}
-          ${ready ? `<p class="freeze-status-program">${T("推荐机器程序", "Recommended program")} · <strong>${escapeHtml(batch.program || recipe.program)}</strong></p>
+          ${freezing || ready ? `<div class="batch-timeline">
+            <div>${T("冷冻开始时间","Freezing start")}<b>${formatCompactTime(batch.frozenAt)}</b></div>
+            <div>${T("冷冻时长","Duration")}<b>${durationHours}${T(" 小时"," hours")}</b></div>
+            <div>${freezing?T("预计冷冻结束时间","Expected end"):T("冷冻结束时间","Freezing end")}<b>${formatCompactTime(endTime)}</b></div>
+          </div>` : ""}
+          ${!freezing && !historyView ? `<h2 class="freeze-status-title">${T(ready ? "冷冻时间已到" : "尚未开始冷冻", ready ? "Freeze timer ended" : "Freezing has not started")}</h2>` : ""}
+          ${ready && !historyView ? `<p class="freeze-status-program">${T("推荐机器程序", "Recommended program")} · <strong>${escapeHtml(batch.program || recipe.program)}</strong></p>
             <p class="readable-copy">${T("请先确认食材完全冻实，再到机器上操作。", "Check that the mixture is fully frozen before using the machine.")}</p>` : ""}
         </article>
       </section>
@@ -2564,128 +2637,15 @@ function renderMachineGuideContent(batch) {
   </details>`;
 }
 
-function groupedRecordHistory(records, counts, fewestFirst) {
-  const groups = new Map();
-  for (const record of records) {
-    const key = record.recipeIndex;
-    const group = groups.get(key) || [];
-    group.push(record);
-    groups.set(key, group);
-  }
-  return [...groups.entries()]
-    .sort(([keyA, listA], [keyB, listB]) => {
-      const difference = (counts.get(keyA) || 0) - (counts.get(keyB) || 0);
-      return (fewestFirst ? difference : -difference) || recordMakingTime(listB[0]) - recordMakingTime(listA[0]);
-    })
-    .map(([key, list]) => {
-      const recent = list[0];
-      const name = T(recent.recipeZh, recent.recipeEn) || T("未命名食谱", "Unnamed recipe");
-      const count = counts.get(key);
-      const recentTime = `${T("最近冷冻结束：", "Last freeze ended: ")}${formatCompactTime(recent.endedAt)}`;
-      const groupKey = escapeHtml(String(key));
-      return `<details class="card record-recipe-group" data-record-recipe-group="${groupKey}" ${state.expandedRecordRecipes.has(String(key)) ? "open" : ""}>
-        <summary class="record-recipe-heading">
-          ${recordThumbnail(recent)}
-          <span class="record-history-copy"><strong>${escapeHtml(name)}</strong><small>${escapeHtml(recentTime)}</small></span>
-          <span class="mini-badge">${T(`已制作 ${count} 次`, `Made ${count} times`)}</span>
-          <span class="chevron" aria-hidden="true">›</span>
-        </summary>
-        <div class="record-recipe-entries">
-          <p class="record-recipe-time-label">${T("冷冻开始时间", "Freezing start time")}</p>
-          ${list.map((record) => `<button type="button" class="record-recipe-entry" data-route="record-detail" data-record-id="${escapeHtml(record.id)}">
-            <span class="record-history-copy"><strong><time title="${escapeHtml(recordDisplayTime(record.frozenAt))}">${escapeHtml(formatCompactTime(record.frozenAt))}</time></strong><small>${escapeHtml(recordCupName(record))}</small></span>
-            <span class="chevron" aria-hidden="true">›</span>
-          </button>`).join("")}
-        </div>
-      </details>`;
-    }).join("");
-}
-
-function renderRecords() {
-  const byRecipe = state.recordHistoryView === "recipe";
-  const oldestFirst = !byRecipe && state.recordHistoryOrder === "oldest";
-  const fewestFirst = state.recordRecipeOrder === "fewest";
-  const ascending = byRecipe ? fewestFirst : oldestFirst;
-  const sortLabel = byRecipe
-    ? ascending ? T("次数升序", "Count ascending") : T("次数降序", "Count descending")
-    : T("时间排序", "Sort by time");
-  const sortDirection = byRecipe
-    ? ascending ? T("从少到多", "fewest to most") : T("从多到少", "most to fewest")
-    : ascending ? T("最早优先", "Oldest first") : T("最新优先", "Newest first");
-  const reverseOrder = byRecipe
-    ? ascending ? T("点击切换为降序。", "Switch to descending.") : T("点击切换为升序。", "Switch to ascending.")
-    : ascending ? T("点击切换为最新优先。", "Switch to newest first.") : T("点击切换为最早优先。", "Switch to oldest first.");
-  const records = visibleMakingHistory().sort((a, b) => {
-    const timeA = recordMakingTime(a);
-    const timeB = recordMakingTime(b);
-    if (!timeA || !timeB) return Number(!timeA) - Number(!timeB);
-    return oldestFirst ? timeA - timeB : timeB - timeA;
-  });
-  const counts = preparedRecipeCounts(records);
-  const content = byRecipe ? groupedRecordHistory(records, counts, fewestFirst) : records.map((record) => recordListCard(record, counts)).join("");
-  const empty = `<div class="card empty-state"><h3>${byRecipe ? T("还没有制作过的食谱", "No recipes made yet") : T("还没有制作记录", "No making records yet")}</h3><p>${T("按食谱制作并完成冷冻后，记录会显示在这里。", "Recipe batches appear here after freezing.")}</p></div>`;
-  return mobilePage({
-    pageClass: "icecream-overview records-page",
-    titleZh: "制作记录", titleEn: "Making records", back: "icecream",
-    body: `
-      <dl class="card record-history-totals" aria-label="${T("制作汇总", "Making summary")}">
-        <div><dt>${T("累计制作", "Total batches made")}</dt><dd>${records.length}<span>${T("次", "")}</span></dd></div>
-        <div><dt>${T("制作过的食谱", "Recipes made")}</dt><dd>${counts.size}<span>${T("种", "")}</span></dd></div>
-      </dl>
-      <p class="result-summary">${T("食谱冷冻到时，每批计 1 次。同批多杯不重复计次，手动计时不计入。", "Each recipe batch counts once when freezing time ends, even across multiple cups. Manual timers are excluded.")}</p>
-      <div class="portion-selector record-history-views" role="group" aria-label="${T("制作记录视图", "Making record view")}">
-        ${[["time", "按时间", "By time"], ["recipe", "按食谱", "By recipe"]].map(([id, zh, en]) => {
-          const selected = state.recordHistoryView === id;
-          return `<button type="button" class="${selected ? "is-selected" : ""}" data-action="record-history-view" data-value="${id}" aria-pressed="${selected}">${T(zh, en)}</button>`;
-        }).join("")}
-      </div>
-      <div class="record-history-sort">
-        <button type="button" class="chip" data-action="record-history-order" aria-label="${T(`${sortLabel}，${sortDirection}。${reverseOrder}`, `${sortLabel}, ${sortDirection}. ${reverseOrder}`)}">
-          ${sortDirection}
-          <span class="record-order-arrows" aria-hidden="true">
-            <span class="${ascending ? "is-active" : ""}">↑</span>
-            <span class="${ascending ? "" : "is-active"}">↓</span>
-          </span>
-        </button>
-      </div>
-      <div class="stack">${content || empty}</div>`,
-  });
-}
-
 function renderRecordDetail() {
+  const running=runningTimer(state.recordId)
+  if(running)return renderCupTimer(running)
+  const timer=timerStore.manual.find(r=>r.id===state.recordId);if(timer)return timerDetail(timer);
   const history = visibleMakingHistory();
   const record = state.recordId ? history.find((item) => item.id === state.recordId) : history[0];
   if (!record) return mobilePage({titleZh: "制作记录详情", titleEn: "Record details", back: "records", body: `<div class="empty-state card">${T("暂无制作记录", "No making records")}</div>`});
 
-  const recipeIndex = recordedRecipeIndex(record);
-  const recipe = recipeIndex >= 0 ? getRecipe(recipeIndex) : null;
-  const name = T(record.recipeZh || recipe?.zh || "未记录食谱", record.recipeEn || recipe?.en || "Recipe not recorded");
-  const portion = parseMakingPortion(record.portion);
-  const details = [
-    [T("制作份量", "Batch size"), portion ? `${portion} mL` : T("未记录", "Not recorded")],
-    [T("关联杯子", "Linked cups"), recordCupName(record)],
-    ...(record.frozenAt ? [[T("冷冻开始时间", "Freezing started"), recordDisplayTime(record.frozenAt)]] : []),
-    [T("冷冻结束时间", "Freezing ended"), recordDisplayTime(record.endedAt)],
-    ...(record.program ? [[T("推荐机器程序", "Recommended program"), record.program]] : []),
-  ];
-  const id = escapeHtml(record.id);
-  const ingredients = Array.isArray(record.ingredients) ? record.ingredients : [];
-  const guide = button("查看上机指引", "View machine guide", "freeze-countdown", "secondary", true, `data-batch-id="${id}"`);
-  const remake = recipe ? button("按此食谱再做一次", "Make this recipe again", "", "primary", true, `data-action="remake-record" data-value="${id}"`) : "";
-
-  return mobilePage({
-    pageClass: "icecream-overview record-detail-page",
-    titleZh: "制作记录详情", titleEn: "Record details", back: "records",
-    body: `<section class="card card-pad">
-      <header class="record-detail-recipe">
-        ${recordThumbnail(record)}
-        <div class="record-detail-heading"><h2>${escapeHtml(name)}</h2></div>
-      </header>
-      ${details.map(([label, value]) => `<div class="ingredient-row batch-summary-row"><span>${label}</span><span>${escapeHtml(value)}</span></div>`).join("")}
-    </section>
-    ${ingredients.length ? `<section class="section-block">${sectionHeading("食材用量", "Ingredients")}<div class="card card-pad">${recipeIngredientRows(ingredients)}</div></section>` : ""}
-    ${guide || remake ? `<div class="section-block stack compact">${guide}${remake}</div>` : ""}`,
-  });
+  return renderMvpBatchStatus(record, true);
 }
 
 const SUPPORT_GUIDES = [
@@ -2708,7 +2668,7 @@ const SUPPORT_GUIDE_CONTENT = [
   ["选择食谱与制作份量，按页面换算后的用量准备食材，并将食材混合均匀。", "Choose a recipe and portion, measure the calculated ingredients, and blend evenly.", "制作前核对页面提示的潜在过敏原、实际食材包装与交叉接触信息。", "Check the potential allergen notice, actual ingredient labels, and cross-contact information before preparing."],
   ["将混合食材倒入杯中，不超过 MAX FILL 线；盖好储存杯盖，水平放入冷冻室 24 小时。", "Fill below MAX FILL, secure the storage lid, and freeze level for 24 hours.", "达到预计冷冻时长后仍需人工确认完全冻实；倾斜冷冻的混合物请按说明书处理。", "Confirm the mixture is fully frozen even after the estimated time. Follow the manual for mixtures frozen at an angle."],
   ["检查部件清洁完好，将搅拌刀和刀轴安装到搅拌杯盖，装入冷冻杯，锁紧杯盖后装入主机。", "Check the parts, fit the paddle and spindle to the processing lid, insert the frozen cup, lock the lid, and fit the assembly to the unit.", "确认所有部件安装到位后再启动。安装时保持机器停止，勿接触运动部件。", "Confirm all parts are seated before starting. Keep the unit stopped during assembly and avoid moving parts."],
-  ["按食谱选择机器程序与对应份量，确认安装正确后在实体机器面板按键启动。", "Select the recipe program and portion and start using the machine's physical controls after verifying assembly.", "上机前确认食材完全冻实。仅食谱冷冻到时生成记录，手动计时不计次。", "Check that the mixture is frozen solid. Only recipe timers create history."],
+  ["按食谱选择机器程序与对应份量，确认安装正确后在实体机器面板按键启动。", "Select the recipe program and portion and start using the machine's physical controls after verifying assembly.", "上机前确认食材完全冻实。仅食谱冷冻到时生成记录，冷冻计时不计次。", "Check that the mixture is frozen solid. Only recipe timers create history."],
   ["机器无法启动时，先停止操作并核对杯盖、外碗与机头是否安装到位，再按说明书排查。", "If the unit will not start, stop and check the lid, outer bowl, and head against the manual.", "如有冒烟、异味、异常过热或部件损伤，请停止使用、断电并联系售后。", "For smoke, unusual odor, overheating, or damaged parts, stop use, unplug, and contact support."],
 ];
 
@@ -2717,6 +2677,7 @@ function renderSupport() {
   return mobilePage({
     titleZh: "设备助手", titleEn: "Device assistant", back: "icecream",
     pageClass: "support-directory-page",
+    right: `<button type="button" class="icon-button" style="justify-self:end" data-action="close-assistant" aria-label="${T('关闭设备助手','Close device assistant')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>`,
     body: `<section class="support-directory-intro"><p>${T("轻松使用你的", "Get the most from")}</p><h2>${T("冰淇淋机 IM01", "Ice cream maker IM01")}</h2></section>
       <nav class="support-directory-list" aria-label="${T("设备使用指引", "Device guides")}">${guides.map(([target, zh, en, descZh, descEn, path], index) => `<button type="button" class="support-directory-item" data-action="open-support-guide" data-value="${index}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg><span><strong>${T(zh, en)}</strong><small>${T(descZh, descEn)}</small></span><span class="chevron" aria-hidden="true">›</span></button>`).join("")}</nav>
       <div class="sticky-actions support-directory-contact">${button("✧ Ask CozyAI", "✧ Ask CozyAI", "", "secondary", true, 'data-action="open-support-ai"')}</div>`,
@@ -2724,6 +2685,7 @@ function renderSupport() {
 }
 
 function renderSupportGuide() {
+  if(supportGuideIndex===-1)supportGuideIndex=5; // Restore older manual guide sessions.
   const guide = SUPPORT_GUIDES[supportGuideIndex];
   const fullGuide = supportGuideIndex === SUPPORT_GUIDES.length - 1;
   const content = fullGuide ? SUPPORT_GUIDE_CONTENT : [SUPPORT_GUIDE_CONTENT[supportGuideIndex]];
@@ -3027,7 +2989,7 @@ const renderers = {
   "make-recipe": renderMvpChooseRecipe,
   "make-portion": renderMakePortion,
   "freeze-countdown": renderMvpBatchStatus,
-  records: renderRecords,
+  records: fullHistory,
   "record-detail": renderRecordDetail,
   support: renderSupport,
   "support-guide": renderSupportGuide,
@@ -3071,7 +3033,7 @@ function renderRouteMeta() {
   document.querySelector("#route-version").textContent = item.version;
   document.querySelector("#route-index").textContent = `${String(routes.indexOf(item) + 1).padStart(2, "0")} / ${String(routes.length).padStart(2, "0")}`;
   document.querySelector("#route-note").textContent = T(item.noteZh, item.noteEn);
-  document.title = `${T(item.zh, item.en)} · Momcozy IM01`;
+  document.title = `方案 C · ${T(item.zh, item.en)} · Momcozy IM01`;
   renderLogicPanel();
 }
 
@@ -3085,17 +3047,17 @@ function renderLogicPanel() {
   ];
   const cupTransitions = [
     ["食谱冷冻：到时自动释放，按批次归档，历史可查看指引。取消不计次。","Recipe: release and count once at expiry. Cancellations do not count."],
-    ["手动计时：到时自动释放，不生成历史。","Manual: release at expiry without history."],
+    ["冷冻计时：到时自动释放，不生成历史。","Manual: release at expiry without history."],
     ["使用中的杯子可以删除或替换，其他杯子继续计时。","Delete or replace an active cup without stopping other cups."],
   ];
   const detailedLogic = {
-    icecream: [
-      ["杯子状态", "CUP STATES", cupStates.map(([zh, en, detailZh, detailEn]) => [`${zh}：${detailZh}`, `${en}: ${detailEn}`])],
-      ["状态流转", "STATE TRANSITIONS", cupTransitions],
-      ["核心规则", "CORE RULES", [["仅冷冻时顶部显示最早到期的倒计时。下方依次为食谱、制作历史、我的杯子。", "Only active freezes show a countdown above recipes, history and cups."], ["每个杯子同一时间只保留一个活动批次，历史记录独立保留。", "Each cup has one active batch at a time; history remains separate."], ["状态来自用户操作和时间推算，不代表机器实时状态。", "States come from user actions and time estimates, not live machine data."]]],
-    ],
+    icecream: [["制作入口与记录","MAKING AND RECORDS",[
+      ["点击「制作冰淇淋」后，按食谱制作先选食材，开始冷冻可直接设置 24 小时计时。","Choose ingredients to find recipes or start a 24-hour freezer timer."],
+      ["每个分类最多显示 5 条。总数超过 5 条时，查看更多保留当前分类。","Each tab shows up to five items. View more keeps your filter."],
+      ["食谱到时打开第 2 步，自主冷冻到时打开设备助手的首次制作指引。","Finished records open the recipe or device guide."]
+    ]]],
     cups: [
-      ["列表与入口", "LIST AND ACTIONS", [["一张列表显示全部杯子及各自状态。", "One list shows all cups and their current statuses."], ["页面顶部提供添加、手动计时和购买入口。点杯子进入详情，可查看历史、编辑或删除。", "Add, manual timer, and purchase actions are at the top. Open a cup to view its history, edit it, or delete it."]]],
+      ["列表与入口", "LIST AND ACTIONS", [["一张列表显示全部杯子及各自状态。", "One list shows all cups and their current statuses."], ["页面顶部提供添加、冷冻计时和购买入口。点杯子进入详情，可查看历史、编辑或删除。", "Add, manual timer, and purchase actions are at the top. Open a cup to view its history, edit it, or delete it."]]],
       ["杯子状态", "CUP STATES", cupStates.map(([zh, en, detailZh, detailEn]) => [`${zh}：${detailZh}`, `${en}: ${detailEn}`])],
       ["限制", "LIMITS", [["杯子资料页不能直接修改制作状态或历史。", "Cup profile editing cannot directly change batch state or history."]]],
     ],
@@ -3105,7 +3067,7 @@ function renderLogicPanel() {
     ],
     "cup-edit": [
       ["允许修改", "EDITABLE", [["杯子名称、识别颜色。", "Cup name and identification color."]]],
-      ["禁止修改", "NOT EDITABLE", [["当前制作状态、活动批次、制作历史。", "Current making state, active batch, and history."]]],
+      ["禁止修改", "NOT EDITABLE", [["当前制作状态、活动批次、制作记录。", "Current making state, active batch, and history."]]],
     ],
     tasks: [
       ["任务列表", "TASKS", [["仅显示计时中的任务，到时自动移出。", "Only active timers appear here."]]],
@@ -3132,13 +3094,13 @@ function renderLogicPanel() {
     "devices-empty": [["按 Figma 1094:27064 还原设备空态；预览入口不修改本地业务数据。", "Recreates Figma 1094:27064 without changing saved business data."], ["添加按钮进入设备分类；推荐卡片可横向滚动、键盘切换，并打开产品介绍；底部导航可点击。", "Add opens the catalog; scroll or use arrow keys to explore product cards and open introductions. Bottom navigation is interactive."]],
     "device-product": [["查看所选设备的产品介绍，返回保留来源页面。", "Explore the selected product and return to its originating page."], ["IM01 使用独立介绍与确认添加流程，其他设备不模拟绑定成功。", "IM01 has a separate introduction and add flow; other devices do not simulate successful pairing."]],
     "add-device": [["点击 IM01 卡片进入功能介绍页，点击卡片本身不添加设备。", "The IM01 card opens its introduction without adding the device."], ["保留原有设备分类，新增冰淇淋机入口。", "Preserve existing device categories and add the ice cream maker entry."]],
-    "add-icecream": [["展示食谱、制作记录和杯子管理功能，确认添加后进入设备列表。", "Introduce recipes, batch logs, and cup management; confirmation adds the device and opens the device list."], ["已添加时查看现有设备；不配网、不绑定，不读取机器状态。", "Already-added devices reuse the existing entry. No pairing, binding, or machine-state reading."]],
+    "add-icecream": [["展示食谱、制作记录和杯子管理功能，首次添加后进入设备助手。", "Introduce recipes, batch logs, and cup management; first-time setup opens the device assistant."], ["已添加时查看现有设备；不配网、不绑定，不读取机器状态。", "Already-added devices reuse the existing entry. No pairing, binding, or machine-state reading."]],
     home: [["聚合跨设备提醒、最近任务和内容入口；点击卡片后进入对应业务页面。", "Aggregates cross-device reminders, recent tasks, and content entries; cards open the related flow."], ["首页不直接修改 IM01 杯子或批次状态。", "Home does not directly change IM01 cup or batch state."]],
     devices: [["设备卡显示最早完成的冷冻批次及预计完成时间，多批时显示批次总数。", "The card shows the earliest batch and its expected freeze end time, with a count when multiple batches are freezing."], ["点击设备卡进入设备详情。点顶部冷冻卡查看该批倒计时，点「全部」查看所有冷冻任务。", "Open the device card for details. Tap the top summary for the countdown or All for every freezing batch."]],
     community: [["承接食谱评论、制作成果和原创投稿，内容由用户主动发布。", "Hosts recipe comments, making results, and original submissions initiated by users."], ["评论可点赞、举报和官方回复；投稿需经过审核后公开。", "Comments support likes, reports, and official replies; submissions require review before publication."]],
     mine: [["聚合 Momcozy 全局个人资料、家庭成员、设备资产和服务入口。", "Aggregates global Momcozy profile, household, device assets, and service entries."], ["IM01 专属资产进入冰淇淋机个人空间管理，避免与全局资产混用。", "IM01-specific assets are managed in the ice cream maker space rather than mixed with global assets."]],
     "icecream-mine": [["只聚合 IM01 的杯子、制作记录、收藏、做过的食谱和最近查看。", "Aggregates only IM01 cups, records, favorites, recipes made and recently viewed recipes."], ["所有入口复用对应业务页，不在个人空间内复制编辑逻辑。", "Entries reuse their business screens instead of duplicating editing logic here."]],
-    "cup-timer": [["点击“查看计时”打开当前杯的半屏弹窗，关闭后计时继续。取消计时和重新开始均需确认，重新开始后从当前时间计时 24 小时。", "View timer opens the selected cup’s timer sheet. Closing it keeps the timer running. Cancel and restart require confirmation. Restart resets the timer to 24 hours."], ["系统允许 Momcozy 发送通知时，每个手动计时到时自动提醒一次。", "When Momcozy notifications are allowed, each manual timer sends one reminder."], ["手动计时加入顶部冷冻任务。到时自动释放杯子，不生成制作历史。", "Manual freezes appear at the top until ready and do not create history entries."]],
+    "cup-timer": [["杯子选填。默认不选，同一时间只能关联一个空闲杯子。到时自动释放杯子，保留制作记录。","Choose an available cup or skip it. When the timer ends the cup is released and a timer record is saved."]],
     recipes: [["「全部」下方可查看我的收藏、我的制作，以及按冰品种类、饮食偏好、食材和 IM01 程序分组的食谱。", "All shows favorites, recipes you’ve made, and groups by dessert type, dietary preference, ingredient, and IM01 program."], ["搜索、筛选、收藏和最近查看是不同入口，共用同一食谱数据。", "Search, filters, favorites, and recents are separate entries over the same recipe data."]],
     "recipe-category-results": [["显示所选分类的全部食谱。点击食谱进入详情，返回可继续浏览同一分类。", "Shows all recipes in the selected category. Open a recipe for details and return to continue browsing that category."]],
     "recipe-results": [isMakingRecipeSearch()
@@ -3150,7 +3112,7 @@ function renderLogicPanel() {
     favorites: [["只展示用户主动收藏的食谱；取消收藏后从列表移除。", "Shows only user-saved recipes; removing a favorite removes it from the list."], ["收藏不创建制作批次，开始制作仍需进入确认页。", "Saving a recipe does not create a batch; making still begins from confirmation."]],
     "prepared-recipes": [["每个冷冻到时的食谱只显示一张卡片，点开查看食谱详情。", "Show one card per recipe whose freezer timer ended. Tap a card to open its details."]],
     recent: [["按最近打开食谱详情的时间倒序排列。", "Orders recipes by most recent detail-page view."], ["最近查看用于快速返回，不等于收藏或制作记录。", "Recents provide quick return and are neither favorites nor making records."]],
-    records: [["食谱冷冻到时按批次计次，同批多杯只计一次。手动计时不计入。次数不代表机器实际运行次数。", "Each elapsed recipe batch counts once, regardless of cup count. Manual timers are excluded. This does not measure machine use."]],
+    records: [["食谱冷冻到时按批次计次，同批多杯只计一次。冷冻计时不计入。次数不代表机器实际运行次数。", "Each elapsed recipe batch counts once, regardless of cup count. Manual timers are excluded. This does not measure machine use."]],
     "record-detail": [["查看批次归档时的食谱、份量、关联杯子和冷冻起止时间。", "See the saved recipe, batch size, linked cups, and freezer start and end times."]],
     support: [["目录条目进入统一步骤详情，展示操作示意、如何操作与注意事项。", "Directory items open a shared step-detail layout with illustrations, instructions, and precautions."], ["目录底部与详情右上角可进入 Ask CozyAI；当前为本地问答演示。", "Ask CozyAI is available at the bottom of the directory and top right of each guide; Q&A is a local demo."]],
     "support-guide": [["步骤详情的两项说明可独立展开或收起；返回后回到帮助目录。", "The two detail sections expand independently; Back returns to the help directory."], ["右上角 Ask CozyAI 打开设备问答演示，不启动或控制机器。", "Ask CozyAI opens the device Q&A demo without starting or controlling the machine."]],
@@ -3224,6 +3186,10 @@ function renderControls() {
 }
 
 function render() {
+  if(!state.deviceAdded && ["icecream","icecream-mine","records","record-detail","freeze-countdown","freeze-tasks","cup-timer","make-recipe","make-portion"].includes(state.route)){
+    state.route="devices"
+    window.history.replaceState(null,"","#devices")
+  }
   activeConfirmation = null;
   if (state.route === "task-detail") state.route = cupTarget();
   if (!renderers[state.route]) state.route = "devices";
@@ -3276,6 +3242,7 @@ function render() {
   navigationRestoring = false;
   navigationCurrent = navigationFrame();
   saveNavigation();
+  mountTour()
 }
 
 function navigationFrame() {
@@ -3558,10 +3525,11 @@ function activateElement(element) {
   const timerEntry = element.closest('[data-timer-cup], [data-route-card="cup-timer"][data-cup]');
   if (timerEntry) {
     const id = timerEntry.dataset.timerCup || timerEntry.dataset.cup;
-    if (getManualTimer(id)) return showManualSummary(timerEntry, id);
+    if (manualTimerRunning(id)) return openRunningTimer(linkedTimerKey(id,getManualTimer(id)));
   }
   const lastManual = element.closest("[data-last-manual]");
   if (lastManual) return showManualSummary(lastManual);
+  if (element.closest('[data-action="close-assistant"]')) return returnToPrevious("icecream", { skipToFallback: true });
   const backElement = element.closest('[data-action="navigate-back"]');
   if (backElement) {
     const fallback = backElement.dataset.fallback || "icecream";
@@ -3591,13 +3559,7 @@ function activateElement(element) {
       navigationCurrent = null;
     }
     if (routeElement.dataset.recordId) { state.recordId = routeElement.dataset.recordId; }
-    if (routeTarget === "cup-timer" && !routeElement.dataset.timerCup && !manualTimerRunning(state.timerCup)) {
-      state.timerCup = Object.keys(CUP_DEFINITIONS).find((id) => !getManualTimer(id) && getCupRuntime(id).status === "available")
-        || Object.keys(CUP_DEFINITIONS).find(manualTimerRunning) || state.timerCup;
-    }
-    if (routeTarget === "cup-timer" && Object.hasOwn(CUP_DEFINITIONS, routeElement.dataset.timerCup)) {
-      state.timerCup = routeElement.dataset.timerCup;
-    }
+    if(routeTarget==="cup-timer") timerDraft={name:"",cup:""};
     if (state.route === "recipe-detail" && routeTarget === "make-recipe") state.batchRecipeIndex = state.detailRecipeIndex;
     if (routeTarget === "recipe-detail") {
       state.detailRecipeIndex = Number(routeElement.dataset.recipeIndex || 0);
@@ -3648,7 +3610,7 @@ function activateElement(element) {
     if (!batch || !state.batches[batch.id]) return;
     return showConfirmationDialog({
       title: T("取消本批冷冻？","Cancel this batch?"),
-      description: T("本批计时和提醒将停止，所有关联杯子恢复空闲，不计入制作历史。","The timer and reminder stop. All linked cups are released. This batch will not count."),
+      description: T("本批计时和提醒将停止，所有关联杯子恢复空闲，不计入制作记录。","The timer and reminder stop. All linked cups are released. This batch will not count."),
       confirmLabel: ["确认取消","Cancel batch"], variant: "danger", trigger: actionElement,
       onConfirm: () => {
         refreshCupFreezeCountdowns();
@@ -3688,23 +3650,6 @@ function activateElement(element) {
     app.querySelector("#support-question")?.focus();
     return;
   }
-  if (action === "record-history-view") {
-    if (value !== "time" && value !== "recipe" || state.recordHistoryView === value) return;
-    state.recordHistoryView = value;
-    render();
-    app.querySelector(`[data-action="record-history-view"][data-value="${value}"]`)?.focus({ preventScroll: true });
-    return;
-  }
-  if (action === "record-history-order") {
-    if (state.recordHistoryView === "recipe") {
-      state.recordRecipeOrder = state.recordRecipeOrder === "most" ? "fewest" : "most";
-    } else {
-      state.recordHistoryOrder = state.recordHistoryOrder === "newest" ? "oldest" : "newest";
-    }
-    render();
-    app.querySelector('[data-action="record-history-order"]')?.focus({ preventScroll: true });
-    return;
-  }
   if (action === "flow-step") {
     const targetStep = Number(value);
     const currentStep = MAKING_STEPS.indexOf(state.route) + 1;
@@ -3735,30 +3680,6 @@ function activateElement(element) {
     state[field] = state[field] === value ? "" : value;
     render();
     return;
-  }
-  if (action === "select-timer-cup") {
-    if (!Object.hasOwn(CUP_DEFINITIONS, value)) return;
-    state.timerCup = value;
-    saveState();
-    render();
-    return;
-  }
-  if (action === "save-manual-timer") {
-    const id = state.timerCup;
-    if (getManualTimer(id)) return showManualSummary(actionElement, id);
-    const begin = () => {
-      refreshCupFreezeCountdowns();
-      detachCupFromBatch(id);
-      startManualTask(id);
-      saveState();
-      returnToPrevious("cups");
-    };
-    if (getCupRuntime(id).batchId) return showConfirmationDialog({
-      title: T("替换食谱冷冻任务？","Replace recipe timer?"),
-      description: T("该杯将改为手动计时。其他杯子继续冷冻。若为最后一杯，原批次取消且不计次。","Other cups continue. Replacing the last cup cancels the batch without counting it."),
-      confirmLabel:["确认替换","Replace"],warning:true,onConfirm:begin
-    });
-    return begin();
   }
   if (action === "add-cup") {
     const usedIds = [...Object.keys(CUP_DEFINITIONS), ...state.records.flatMap(recordCupIds)];
@@ -3932,6 +3853,17 @@ function activateElement(element) {
     return;
   }
   if (action === "add-device") {
+    if(!state.deviceAdded){
+      clearIm01MakingData()
+      tourStep=0
+      state.deviceAdded=true
+      saveState()
+      localStorage.setItem(tourKey,'pending')
+      navigationCurrent=null
+      navigationTrail=[]
+      navigate('support')
+      return
+    }
     state.deviceAdded = true;
     saveState();
     showToast("IM01 已添加到我的设备", "IM01 added to My devices");
@@ -4293,8 +4225,18 @@ if (startNewBatchFromLink) {
 }
 // Same-origin demo tabs share account data, never navigation or unsaved form values.
 window.addEventListener("storage", event => {
+  if (event.key === timerStoreKey && event.newValue) {
+    Object.assign(timerStore, JSON.parse(event.newValue));
+    pending = new Set(timerStore.manual.filter(r=>r.freezeEndsAt>Date.now()).map(r=>r.id));
+    if (["icecream","icecream-mine","records","freeze-tasks"].includes(state.route)) render();
+    return;
+  }
   if (event.key !== STORAGE_KEY || !event.newValue) return;
   const data = JSON.parse(event.newValue);
+  if(data.deviceAdded!==state.deviceAdded){
+    location.reload()
+    return
+  }
   const fields = ["records","cupProfiles","cupTimers","batches","cupRuntime","lastCompletedRecipeIndex"];
   if (JSON.stringify(CUP_DEFINITIONS) === JSON.stringify(data.cupDefinitions) &&
       fields.every(k => JSON.stringify(state[k]) === JSON.stringify(data[k]))) return;
@@ -4310,6 +4252,208 @@ window.addEventListener("storage", event => {
     if (picker) picker.innerHTML = makingCupPicker();
   }
 });
+const tourKey=STORAGE_KEY+'-intro'
+let tourStep=0
+app.addEventListener('click',e=>{
+ if(!e.target.closest('[data-remove-im01]'))return
+ showConfirmationDialog({title:T('删除冰淇淋机 IM01？','Delete ice cream maker IM01?'),description:T('删除设备将停止所有冷冻计时，并清除这台冰淇淋机的全部制作记录。重新添加后无法恢复。','All freezer timers will stop and all making records for this device will be permanently deleted.'),confirmLabel:['删除','Delete'],variant:'danger',onConfirm:()=>{
+ clearIm01MakingData()
+ localStorage.removeItem(tourKey)
+ state.deviceAdded=false
+ saveState()
+ navigate('devices')
+ showToast('已删除设备','Device removed')
+ }})
+})
+function mountTour(){
+ app.querySelector('.intro-mask')?.remove()
+ if(state.route!=='icecream'||localStorage.getItem(tourKey)!=='pending')return
+ const page=app.querySelector('.mobile-page')
+ page.inert=true
+ page.querySelector('.mobile-scroll').scrollTop=0
+ const entries=[
+ ['.im01-tools [data-route=support]',T('设备助手','Device assistant'),T('查看安装和上机步骤，遇到问题时也可以问 CozyAI。','Find setup instructions and ask CozyAI for help.')],
+ ['.im01-tools [data-route=icecream-mine]',T('我的','Me'),T('管理杯子和设备，查看制作记录、收藏和最近浏览的食谱。','Manage cups and your device, or revisit records, favorites and recent recipes.')],
+ ['.im01-recipes .section-heading',T('推荐食谱','Recommended recipes'),T('挑选喜欢的口味，或按食材搜索食谱，查看用量和做法。','Browse flavors or search by ingredient for quantities and steps.')],
+ ['.ab-section .section-heading','制作记录','在这里查看哪些冰淇淋还在冷冻，哪些已到时间。冷冻结束后，点击记录查看上机指引。'],
+ ['.im01-quick-actions','制作冰淇淋','点这里先选食材，再查看匹配的食谱。已经备好材料？也可以直接开始冷冻计时。']
+ ]
+ const overlay=document.createElement('div')
+ overlay.className='intro-mask'
+ overlay.setAttribute('role','dialog')
+ overlay.setAttribute('aria-modal','true')
+ overlay.setAttribute('aria-labelledby','intro-title')
+ app.append(overlay)
+ function draw(){
+ const [sel,zhTitle,zhCopy]=entries[tourStep]
+ const title=tourStep<3?zhTitle:T(zhTitle,tourStep===3?'Making records':'Make ice cream')
+ const copy=tourStep<3?zhCopy:T(zhCopy,tourStep===3?'Check freezing times and open the guide when a timer ends.':'Choose ingredients to find recipes or start a freezer timer for a prepared mixture.')
+ const end=tourStep===entries.length-1
+ const panel=`<div class="intro-head"><h2 id="intro-title">${title}</h2><span>${tourStep+1} / ${entries.length}</span></div><p>${copy}</p>`
+ overlay.innerHTML=`<div class="intro-focus"></div><div class="intro-box">${panel}<div class="intro-buttons">${end?'':`<button class="intro-skip">${T('跳过','Skip')}</button>`}<button class="button primary intro-next">${end?T('知道了','Got it'):T('下一步','Next')}</button></div></div>`
+ const el=page.querySelector(sel),scroll=page.querySelector('.mobile-scroll')
+ if(!el){finish();return}
+ // The comparison page may have scrolled to history before the tour started.
+ if(tourStep<3)scroll.scrollTop=0
+ if(scroll.contains(el)){
+  const bounds=scroll.getBoundingClientRect()
+  const rect=el.getBoundingClientRect()
+  if(tourStep===3||rect.top<bounds.top||rect.bottom>bounds.bottom){
+   scroll.scrollTop+=rect.top-bounds.top-bounds.height*.28
+  }
+ }
+ const target=el.getBoundingClientRect(),r=overlay.getBoundingClientRect()
+ const focus=overlay.querySelector('.intro-focus'),box=overlay.querySelector('.intro-box')
+ Object.assign(focus.style,{left:target.left-r.left-4+'px',top:target.top-r.top-4+'px',width:target.width+8+'px',height:target.height+8+'px'})
+ const above=target.bottom+box.offsetHeight+36>r.bottom && target.top-r.top>r.bottom-target.bottom
+ box.classList.toggle('above',above)
+ box.style.maxHeight=Math.max(80,r.height-24)+'px'
+ if(box.scrollHeight>box.clientHeight)box.style.overflowY='auto'
+ const desired=(above?target.top-20-box.offsetHeight:target.bottom+20)-r.top
+ box.style.top=Math.max(12,Math.min(desired,r.height-box.offsetHeight-12))+'px'
+ box.style.setProperty('--tip',Math.min(r.width-60,target.left-r.left+target.width/2-20)+'px')
+ if(end)focus.onclick=()=>{finish();el.querySelector('[data-choose]')?.click()}
+ if(!end)overlay.querySelector('.intro-skip').onclick=finish
+ const next=overlay.querySelector('.intro-next')
+ next.onclick=()=>{if(end)return finish();tourStep++;draw()}
+ next.focus({preventScroll:true})
+ }
+ function finish(){
+ localStorage.setItem(tourKey,'done')
+ overlay.remove()
+ page.inert=false
+ page.querySelector(entries[tourStep][0])?.focus({preventScroll:true})
+ }
+ overlay.onkeydown=e=>{if(e.key==='Escape')finish()}
+ draw()
+}
+window.addEventListener('resize',()=>{if(app.querySelector('.intro-mask'))mountTour()})
+const timerStoreKey=STORAGE_KEY+'-timers', hour=3600000
+const filterKey=timerStoreKey+'-filter'
+let group=sessionStorage.getItem(filterKey)||'all'
+const timerStore=JSON.parse(localStorage.getItem(timerStoreKey)||'null')||{manual:[],seen:[],count:0}
+function persist(){localStorage.setItem(timerStoreKey,JSON.stringify(timerStore))}
+function manual(id,name,end){
+ return {manual:true,id,recipeZh:name,recipeEn:name,frozenAt:new Date(end-24*hour).toISOString(),freezeEndsAt:end,endedAt:new Date(end).toISOString()}
+}
+// Open the direct device link for a new demo account only.
+if(state.route==='icecream' && saved.deviceAdded===undefined){
+ state.deviceAdded=true
+ saveState()
+}
+// Start a device lifecycle without carrying over production history or active timers.
+function clearIm01MakingData(){
+ Object.assign(state,{
+  records:[],batches:{},cupTimers:{},cupRuntime:createCupRuntime(),
+  lastCompletedRecipeIndex:null,selectedBatchId:'',recordId:'',makingCupIds:[],
+  returnRoute:''
+ })
+ state.expandedRecordRecipes.clear()
+ freezeCompletionNotices.length=0
+ pending.clear()
+ timerDraft={name:'',cup:''}
+ Object.assign(timerStore,{manual:[],seen:[],count:0})
+ persist()
+ group='all'
+ sessionStorage.removeItem(filterKey)
+ navigationCurrent=null
+ navigationTrail=[]
+ navigationRestoring=false
+}
+const icon='<span class="ab-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M10 2.5h4M12 3v3m0 4v4l3 2m3-8 1.6-1.6"/></svg></span>'
+function filteredRecords(type){
+ const now=Date.now()
+ const running=type==='done'?[]:freezingTasks().filter(r=>r.freezeEndsAt>now).reverse()
+ const ended=type==='live'?[]:[...state.records,...timerStore.manual.filter(x=>x.freezeEndsAt<=now)].sort((a,b)=>Date.parse(b.endedAt)-Date.parse(a.endedAt))
+ return {type,running,items:[...running,...ended]}
+}
+function recordPanel({type,running,items},limit){
+ const content=items.slice(0,limit).map(r=>{
+  const active=running.includes(r)
+  const target=active ? freezeTaskRoute(r)
+   : r.manual ? `data-seen="${escapeHtml(r.id)}" data-action="open-support-guide" data-value="5"`
+   : `data-route="record-detail" data-record-id="${escapeHtml(r.id)}"`
+  return `<div class="ab-row${active?' ab-active':''}">
+   <button ${target}>${r.manual||r.manualCupId?icon:recordThumbnail(r)}
+   <span><b>${escapeHtml(batchDisplayName(r))}${active?`<em>${T('冷冻中','Freezing')}</em>`:''}</b>
+   <small>${active?T('预计冷冻完成','Expected end'):T('冷冻结束','Freeze ended')}　${formatCompactTime(active?r.freezeEndsAt:r.endedAt)}</small></span><span class="chevron">${!active?`<span class="guide-label">${T('查看上机指引','View machine guide')}</span>`:''}›</span></button></div>`
+ }).join('')
+ return '<div class="card ab-list">'+(content||'<p class="result-summary">'+(type==='recipe'?T('冷冻结束后，记录会显示在这里。','Records appear after freezing ends.'):T('暂无记录','No records yet'))+'</p>')+'</div>'
+}
+function tabs(){
+ return '<div class="ab-tabs">'+['all','live','done'].map((k,i)=>`<button data-filter="${k}" aria-pressed="${group===k}">${[T('全部','All'),T('冷冻中','Freezing'),T('冷冻结束','Ended')][i]}</button>`).join('')+'</div>'
+}
+const RECORD_HOME_LIMIT=5
+function overview(){
+ const limit=RECORD_HOME_LIMIT
+ const all=filteredRecords('all')
+ const items=group==='live'?all.running:group==='done'?all.items.slice(all.running.length):all.items
+ const records={...all,type:group,items}
+ const more=all.items.length>limit?['查看更多 ›','View more ›','records']:[]
+ return '<section class="section-block ab-section">'+sectionHeading('制作记录','Records',...more)+tabs()+recordPanel(records,limit)+'</section>'
+}
+function fullHistory(){
+ return mobilePage({titleZh:'制作记录',titleEn:'Records',back:'icecream',body:tabs()+recordPanel(filteredRecords(group))})
+}
+function timerDetail(r){
+ const cup=Object.keys(CUP_DEFINITIONS).find(id=>r.id.startsWith('linked-'+id+'-'))
+ return renderCupTimer({name:r.recipeZh,cup,cupName:r.cupName,start:Date.parse(r.frozenAt),end:Date.parse(r.endedAt),finishedId:r.id})
+}
+function repaint(){
+ const y=app.querySelector('.mobile-scroll')?.scrollTop||0
+ render()
+ app.querySelector('.mobile-scroll').scrollTop=y
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button')
+ if(!el)return
+ const d=el.dataset
+ if('pick' in d || 'startTimer' in d || 'newtimer' in d){
+   e.stopPropagation()
+   if('startTimer' in d)return beginOptionalTimer()
+   if('pick' in d){
+    if(cupBusy(d.pick))return
+    timerDraft.cup=timerDraft.cup===d.pick?'':d.pick
+    for(const c of app.querySelectorAll('[data-pick]')){
+     c.classList.toggle('is-selected',timerDraft.cup===c.dataset.pick)
+     c.setAttribute('aria-pressed',String(timerDraft.cup===c.dataset.pick))
+    }
+    return
+   }
+   timerDraft={name:timerStore.manual.find(r=>r.id===d.newtimer)?.recipeZh||'',cup:''}
+   navigate('cup-timer');return
+ }
+ if(d.seen)if(!timerStore.seen.includes(d.seen)){timerStore.seen.push(d.seen);persist()}
+ if(d.filter)group=d.filter
+ sessionStorage.setItem(filterKey,group)
+ if(d.timerChange){e.stopPropagation();return changeRunningTimer(el)}
+ if(d.running){e.stopPropagation();return openRunningTimer(d.running)}
+ if(d.filter){
+   e.stopPropagation()
+   const section=el.closest('.ab-section')
+   if(!section)return repaint()
+   const scroll=section.closest('.mobile-scroll')
+   const top=scroll.scrollTop
+   // Reserve only the space needed to keep the tab bar at the same viewport position.
+   const remaining=scroll.scrollHeight-scroll.clientHeight-top
+   section.style.minHeight=Math.max(0,Math.ceil(section.getBoundingClientRect().height-remaining))+'px'
+   for(const tab of section.querySelectorAll('[data-filter]')){
+    tab.setAttribute('aria-pressed',String(tab.dataset.filter===group))
+   }
+   section.querySelector('.ab-list').outerHTML=recordPanel(filteredRecords(group),RECORD_HOME_LIMIT)
+   scroll.scrollTop=top
+ }
+},true)
+let pending=new Set(timerStore.manual.filter(r=>r.freezeEndsAt>Date.now()).map(r=>r.id))
+setInterval(()=>{
+ const now=Date.now()
+ const estimate=app.querySelector('[data-estimate]')
+ if(estimate && estimate.textContent!==formatCompactTime(now+FREEZE_MS))estimate.textContent=formatCompactTime(now+FREEZE_MS)
+ for(const r of timerStore.manual){
+ if(r.freezeEndsAt>now)pending.add(r.id)
+ else if(pending.delete(r.id)){notifyEnd(r,r.recipeZh,true);app.querySelector('.ab-layer[data-timer-id="'+r.id+'"]')?.remove();repaint();showToast('冷冻计时已结束','Timer ended')}
+ }
+},1000)
 refreshCupFreezeCountdowns(false);
 refreshManualTimers(false, false);
 render();
