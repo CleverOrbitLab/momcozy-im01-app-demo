@@ -3939,7 +3939,8 @@ function activateElement(element) {
     return;
   }
   if (action === "add-device") {
-    if(!state.deviceAdded && !demoStorage.getItem(tourKey)){
+    if(!state.deviceAdded){
+      tourStep=0
       state.deviceAdded=true
       saveState()
       demoStorage.setItem(tourKey,'pending')
@@ -4331,7 +4332,7 @@ let tourStep=0
 app.addEventListener('click',e=>{
  if(!e.target.closest('[data-remove-im01]'))return
  showConfirmationDialog({title:T('删除冰淇淋机 IM01？','Delete ice cream maker IM01?'),description:T('删除后，设备将从设备列表移除。已有计时会继续，重新添加后可查看原有记录。','The device will be removed from Devices. Timers will continue and records will be available when you add it again.'),confirmLabel:['删除','Delete'],variant:'danger',onConfirm:()=>{
- demoStorage.setItem(tourKey,'done')
+ demoStorage.removeItem(tourKey)
  state.deviceAdded=false
  saveState()
  navigate('devices')

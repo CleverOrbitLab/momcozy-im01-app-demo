@@ -13,8 +13,8 @@
  section{display:none}iframe{height:calc(100dvh - 123px);border:2px solid #271f24;border-radius:22px}
 }
 </style><main><header><h1>IM01　制作记录方案对比</h1><div><button onclick="jump('top')">回到设备页顶部</button> <button onclick="jump('records')">定位到记录</button></div></header><div class="switch"><button onclick="selectVersion(0)">A · 分开记录</button><button onclick="selectVersion(1)">B · 合并筛选</button></div><nav>
-<article><section><b>A　两类记录分开保留</b><a target="_blank" href="A/index.html#icecream">完整 Demo ↗</a></section><iframe title="方案 A" src="A/index.html?pair#icecream"></iframe></article>
-<article><section><b>B　合并展示，按来源筛选</b><a target="_blank" href="B/index.html#icecream">完整 Demo ↗</a></section><iframe title="方案 B" src="B/index.html?pair#icecream"></iframe></article>
+<article><section><b>A　两类记录分开保留</b><a target="_blank" href="A/index.html#icecream">完整 Demo ↗</a></section><iframe title="方案 A" src="A/index.html?pair&rev=readd1#icecream"></iframe></article>
+<article><section><b>B　合并展示，按来源筛选</b><a target="_blank" href="B/index.html#icecream">完整 Demo ↗</a></section><iframe title="方案 B" src="B/index.html?pair&rev=readd1#icecream"></iframe></article>
 </nav></main><script>
 const phone=matchMedia('(max-width:700px)')
 let active=location.hash==='#B'?1:0
