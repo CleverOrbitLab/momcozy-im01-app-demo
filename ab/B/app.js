@@ -782,7 +782,7 @@ function updateFreezeShelf() {
 }
 
 function im01QuickActions(){
- return split?'<nav class="im01-quick-actions dual"><button data-action="new-batch"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>按食谱制作</button><button data-newtimer><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 4v4l3 2"/></svg>直接冷冻计时</button></nav>':'<nav class="im01-quick-actions"><button class="im01-quick-new" data-choose><span>＋</span>制作冰淇淋</button></nav>'
+ return split?'<nav class="im01-quick-actions dual"><button data-action="new-batch"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>制作冰淇淋</button><button data-newtimer><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 4v4l3 2"/></svg>冷冻倒计时</button></nav>':'<nav class="im01-quick-actions"><button class="im01-quick-new" data-choose><span>＋</span>制作冰淇淋</button></nav>'
 }
 document.addEventListener('click',e=>{
  const target=e.target
@@ -1326,6 +1326,7 @@ ${overview()}`,
 
 function renderIcecreamMine() {
   const history = visibleMakingHistory();
+  const recordCount = filteredRecords('all').items.length;
   const madeCount = preparedRecipeIndexes(history).length;
   const activeCount = Object.keys(CUP_DEFINITIONS).filter((id) => hasManualFreeze(id) || getCupRuntime(id).status !== "available").length;
   return mobilePage({
@@ -1334,12 +1335,12 @@ function renderIcecreamMine() {
     back: "icecream",
     body: `
       <div class="card card-pad" style="display:flex;align-items:center;gap:12px">
-        <span class="notice-token">IM</span><div><h2 style="margin:0;font:var(--type-title-l-emphasis)">${T("我的冰淇淋机", "My ice cream maker")}</h2><p style="margin:4px 0 0;color:var(--muted-foreground);font:var(--type-body-s-regular)">${T(`${Object.keys(CUP_DEFINITIONS).length} 个实体杯 · ${history.length} 条制作记录`, `${Object.keys(CUP_DEFINITIONS).length} cups · ${history.length} making records`)}</p></div>
+        <span class="notice-token">IM</span><div><h2 style="margin:0;font:var(--type-title-l-emphasis)">${T("我的冰淇淋机", "My ice cream maker")}</h2><p style="margin:4px 0 0;color:var(--muted-foreground);font:var(--type-body-s-regular)">${T(`${Object.keys(CUP_DEFINITIONS).length} 个实体杯 · ${recordCount} 条制作记录`, `${Object.keys(CUP_DEFINITIONS).length} cups · ${recordCount} making records`)}</p></div>
       </div>
       <div class="section-block">${sectionHeading("杯子与制作", "Cups & making")}
         <div class="card card-pad stack compact">
           ${listRow("我的杯子", "My cups", `${Object.keys(CUP_DEFINITIONS).length} 个实体杯 · ${activeCount} 个使用中`, `${Object.keys(CUP_DEFINITIONS).length} cups · ${activeCount} in use`, "cups")}
-          ${listRow("制作记录", "Making records", `${history.length} 条记录`, `${history.length} records`, "records")}
+          ${listRow("制作记录", "Making records", `${recordCount} 条记录`, `${recordCount} records`, "records")}
         </div>
       </div>
       <div class="section-block">${sectionHeading("我的食谱", "My recipes")}
@@ -1505,7 +1506,7 @@ function beginOptionalTimer(){
  }
  preview.count++;persist()
  timerDraft={name:'',cup:''}
- if(group==='done'){group='all';sessionStorage.setItem(previewKey,group)}
+ if(group==='done'){group='all';sessionStorage.setItem(filterKey,group)}
  navigate('icecream')
  requestAnimationFrame(()=>app.querySelector('.ab-active')?.scrollIntoView({block:'center'}))
 }
@@ -3143,7 +3144,7 @@ function renderLogicPanel() {
     ["使用中的杯子可以删除或替换，其他杯子继续计时。","Delete or replace an active cup without stopping other cups."],
   ];
   const detailedLogic = {
-    icecream: [['方案二 · 双入口','Preview '+variant,[['默认显示最近 3 条，按冷冻状态查看完整记录。','Browse recent records and open the full history.'],['向下滚动至推荐食谱下方查看记录。点击顶部示例数据可切换账号。','Scroll past the recipes to see records.'],['冷冻计时无需选杯，计时结束后归档。','Manual timers do not require cups.']]]],
+    icecream: [['方案二 · 双入口','Preview '+variant,[['默认最多显示 5 条，按冷冻状态查看完整记录。','Browse recent records and open the full history.'],['向下滚动至推荐食谱下方查看记录。点击顶部示例数据可切换账号。','Scroll past the recipes to see records.'],['冷冻计时无需选杯，计时结束后归档。','Manual timers do not require cups.']]]],
     cups: [
       ["列表与入口", "LIST AND ACTIONS", [["一张列表显示全部杯子及各自状态。", "One list shows all cups and their current statuses."], ["页面顶部提供添加、冷冻计时和购买入口。点杯子进入详情，可查看历史、编辑或删除。", "Add, manual timer, and purchase actions are at the top. Open a cup to view its history, edit it, or delete it."]]],
       ["杯子状态", "CUP STATES", cupStates.map(([zh, en, detailZh, detailEn]) => [`${zh}：${detailZh}`, `${en}: ${detailEn}`])],
@@ -4364,7 +4365,7 @@ function mountTour(){
  ['.im01-tools [data-route=icecream-mine]',T('我的','Me'),T('管理杯子和设备，查看制作记录、收藏和最近浏览的食谱。','Manage cups and your device, or revisit records, favorites and recent recipes.')],
  ['.im01-recipes .section-heading',T('推荐食谱','Recommended recipes'),T('挑选喜欢的口味，或按食材搜索食谱，查看用量和做法。','Browse flavors or search by ingredient for quantities and steps.')],
  ['.ab-section .section-heading','制作记录','在这里查看哪些冰淇淋还在冷冻，哪些已到时间。冷冻结束后，点击记录查看上机指引。'],
- ['.im01-quick-actions','制作冰淇淋',split?'选食材匹配食谱，或在备好材料后点「直接冷冻计时」。':'点这里先选食材，再查看匹配的食谱。已经备好材料？也可以直接开始冷冻计时。']
+ ['.im01-quick-actions','制作冰淇淋',split?'选食材匹配食谱，或在备好材料后点「冷冻倒计时」。':'点这里先选食材，再查看匹配的食谱。已经备好材料？也可以直接开始冷冻计时。']
  ]
  const overlay=document.createElement('div')
  overlay.className='intro-mask'
@@ -4410,7 +4411,8 @@ if(demoTour && !demoStorage.getItem(tourKey) && ['icecream','icecream-mine'].inc
 }
 
 const previewKey=STORAGE_KEY+'-timers', hour=3600000
-let group=sessionStorage.getItem(previewKey)
+const filterKey=demoTour?previewKey+'-filter':previewKey
+let group=sessionStorage.getItem(filterKey)
 if(!['live','done'].includes(group))group='all'
 const preview=JSON.parse(demoStorage.getItem(previewKey)||'null')||{manual:[],seen:[],count:3}
 function persist(){demoStorage.setItem(previewKey,JSON.stringify(preview))}
@@ -4433,13 +4435,18 @@ if(!demoStorage.getItem(previewKey)&&account==='A'){
 }
 persist()
 const icon='<span class="ab-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M10 2.5h4M12 3v3m0 4v4l3 2m3-8 1.6-1.6"/></svg></span>'
-function rows(type,limit){
+function filteredRecords(type){
  const now=Date.now()
  const running=type==='done'?[]:freezingTasks().filter(r=>r.freezeEndsAt>now).reverse()
  const ended=type==='live'?[]:[...state.records,...preview.manual.filter(x=>x.freezeEndsAt<=now)].sort((a,b)=>Date.parse(b.endedAt)-Date.parse(a.endedAt))
- const content=[...running,...ended].slice(0,limit).map(r=>{
+ return {type,running,items:[...running,...ended]}
+}
+function recordPanel({type,running,items},limit){
+ const content=items.slice(0,limit).map(r=>{
   const active=running.includes(r)
-  const target=active?freezeTaskRoute(r):`data-route="record-detail" data-record-id="${escapeHtml(r.id)}"`
+  const target=active ? freezeTaskRoute(r)
+   : r.manual ? `data-seen="${escapeHtml(r.id)}" data-action="open-support-guide" data-value="5"`
+   : `data-route="record-detail" data-record-id="${escapeHtml(r.id)}"`
   return `<div class="ab-row${active?' ab-active':''}">
    <button ${target}>${r.manual||r.manualCupId?icon:recordThumbnail(r)}
    <span><b>${escapeHtml(batchDisplayName(r))}${active?`<em>${T('冷冻中','Freezing')}</em>`:''}</b>
@@ -4450,17 +4457,17 @@ function rows(type,limit){
 function tabs(){
  return '<div class="ab-tabs">'+['all','live','done'].map((k,i)=>`<button data-filter="${k}" aria-pressed="${group===k}">${[T('全部','All'),T('冷冻中','Freezing'),T('冷冻结束','Ended')][i]}</button>`).join('')+'</div>'
 }
-function recordPanel(home){
- if(!split)return tabs()+rows(group,home?3:undefined)
- const n=freezingTasks().length
- const live=home?Math.min(n,2):undefined
- return (n?'<h4 class="sub live">冷冻中 · '+(home&&n>2?'最近 2 份，共 '+n+' 份':n)+'</h4>'+rows('live',live):'')+'<h4 class="sub">冷冻结束</h4>'+rows('done',home?3-live:undefined)
-}
+const RECORD_HOME_LIMIT=5
 function overview(){
- return '<section class="section-block ab-section">'+sectionHeading('制作记录','Records','查看更多 ›','View more ›','records')+recordPanel(true)+'</section>'
+ const limit=RECORD_HOME_LIMIT
+ const all=filteredRecords('all')
+ const items=group==='live'?all.running:group==='done'?all.items.slice(all.running.length):all.items
+ const records={...all,type:group,items}
+ const more=all.items.length>limit?['查看更多 ›','View more ›','records']:[]
+ return '<section class="section-block ab-section">'+sectionHeading('制作记录','Records',...more)+tabs()+recordPanel(records,limit)+'</section>'
 }
 function fullHistory(){
- return mobilePage({titleZh:'制作记录',titleEn:'Records',back:'icecream',body:recordPanel(false)})
+ return mobilePage({titleZh:'制作记录',titleEn:'Records',back:'icecream',body:tabs()+recordPanel(filteredRecords(group))})
 }
 function timerDetail(r){
  const cup=Object.keys(CUP_DEFINITIONS).find(id=>r.id.startsWith('linked-'+id+'-'))
@@ -4493,10 +4500,24 @@ document.addEventListener('click',e=>{
  if(d.seen)if(!preview.seen.includes(d.seen)){preview.seen.push(d.seen);persist()}
 
  if(d.filter)group=d.filter
- sessionStorage.setItem(previewKey,group)
+ sessionStorage.setItem(filterKey,group)
  if(d.timerChange){e.stopPropagation();return changeRunningTimer(el)}
  if(d.running){e.stopPropagation();return openRunningTimer(d.running)}
- if(d.filter){e.stopPropagation();repaint()}
+ if(d.filter){
+   e.stopPropagation()
+   const section=el.closest('.ab-section')
+   if(!section)return repaint()
+   const scroll=section.closest('.mobile-scroll')
+   const top=scroll.scrollTop
+   // Reserve only the space needed to keep the tab bar at the same viewport position.
+   const remaining=scroll.scrollHeight-scroll.clientHeight-top
+   section.style.minHeight=Math.max(0,Math.ceil(section.getBoundingClientRect().height-remaining))+'px'
+   for(const tab of section.querySelectorAll('[data-filter]')){
+    tab.setAttribute('aria-pressed',String(tab.dataset.filter===group))
+   }
+   section.querySelector('.ab-list').outerHTML=recordPanel(filteredRecords(group),RECORD_HOME_LIMIT)
+   scroll.scrollTop=top
+ }
 },true)
 let pending=new Set(preview.manual.filter(r=>r.freezeEndsAt>Date.now()).map(r=>r.id))
 setInterval(()=>{
