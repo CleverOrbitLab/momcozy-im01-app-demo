@@ -4459,8 +4459,10 @@ function tabs(){
 }
 function overview(){
  const limit=5
- const records=filteredRecords(group)
- const more=records.items.length>limit?['查看更多 ›','View more ›','records']:[]
+ const all=filteredRecords('all')
+ const items=group==='live'?all.running:group==='done'?all.items.slice(all.running.length):all.items
+ const records={...all,type:group,items}
+ const more=all.items.length>limit?['查看更多 ›','View more ›','records']:[]
  return '<section class="section-block ab-section">'+sectionHeading('制作记录','Records',...more)+tabs()+recordPanel(records,limit)+'</section>'
 }
 function fullHistory(){
