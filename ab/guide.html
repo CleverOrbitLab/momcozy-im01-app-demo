@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IM01 · 新手引导对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f0;color:#2c1a25;font:15px system-ui}main{max-width:878px;margin:auto;padding:18px}header,section,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:18px;margin:0}button,a{color:#155646;font:600 13px system-ui;text-decoration:none;cursor:pointer}button{border:1px solid #c9dcd5;background:white;border-radius:30px;padding:8px 14px}button:hover{background:#155646;color:white}article{width:48%}section{margin:18px 4px 10px}iframe{display:block;width:100%;height:min(865px,calc(100dvh - 125px));border:5px solid #271f24;border-radius:34px;background:white;box-shadow:0 10px 28px #183c3214}@media(max-width:700px){nav{flex-direction:column}article{width:100%}header{flex-wrap:wrap}}
+</style><main><header><h1>IM01　新手引导对比</h1><div><button onclick="play('add-icecream')">从首次添加开始</button> <button onclick="play('icecream')">重看引导</button> <button onclick="play('icecream-mine')">查看我的</button></div></header><nav>
+<article><section><b>A　记录分开展示</b><span>五步引导</span></section><iframe title="A 版引导"></iframe></article>
+<article><section><b>B　记录合并展示</b><span>五步引导</span></section><iframe title="B 版引导"></iframe></article>
+</nav></main><script>
+function play(route){
+ const run=crypto.randomUUID()
+ document.querySelectorAll('iframe').forEach((f,i)=>f.src='AB'[i]+'/index.html?pair&tour='+(i+1)+'&run='+run+'#'+route)
+}
+play(location.hash.slice(1)||'icecream')
+</script>
