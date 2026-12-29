@@ -793,7 +793,7 @@ document.addEventListener('click',e=>{
   layer.innerHTML=`<section class="ab-sheet" role="dialog" aria-label="制作冰淇淋">
   <header>制作冰淇淋<button aria-label="关闭" data-close>×</button></header>
   <button data-action="new-batch"><b>按食谱制作</b><small>先选择食材，再从匹配的食谱中挑选一款</small></button>
-  <button data-newtimer><b>直接冷冻计时</b><small>已备好材料，填写名称后开始 24 小时计时</small></button>
+  <button data-newtimer><b>开始冷冻</b><small>已备好食材，填写冰淇淋名称后开始 24 小时计时</small></button>
   </section>`
   app.querySelector('.mobile-page').append(layer)
   layer.querySelector('[data-close]').focus()
