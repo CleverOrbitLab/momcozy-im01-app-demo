@@ -4835,13 +4835,6 @@ button.stepper-item:disabled { cursor: default; opacity: .7; }
   font: var(--type-weight-regular) var(--type-body-s-regular-font-size)/var(--type-body-s-regular-line-height) var(--font-sans);
 }
 
-.timer-duration-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.timer-duration-fields input,
 .timer-status small {
   font: var(--type-body-s-regular);
 }
@@ -7677,3 +7670,10 @@ body:has(.recipe-actions, .im01-quick-actions, .flow-actions) .toast {
 }
 .im01-tools [data-route="support"] { padding: 0; }
 .im01-tools [data-route="support"] svg { width: 24px; height: 24px; stroke-width: 1.5; }
+
+.im-settings button {display:flex;align-items:center;justify-content:space-between;width:100%;font:var(--type-title-s-emphasis);color:inherit;background:transparent;border:0;padding:4px 0 8px}
+.im-settings i {width:44px;height:26px;border-radius:20px;background:#99999e;display:flex;padding:3px;flex-shrink:0}
+.im-settings i::after {content:"";display:block;border-radius:50%;background:white;width:20px;height:20px}
+.im-settings [aria-checked="true"] i {background:#177a63;justify-content:flex-end}
+.im-settings p {margin:4px 0;font:var(--type-body-s-regular);color:var(--muted-foreground)}
+.im01-cup-tools a {text-decoration:none}
