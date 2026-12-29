@@ -7671,9 +7671,110 @@ body:has(.recipe-actions, .im01-quick-actions, .flow-actions) .toast {
 .im01-tools [data-route="support"] { padding: 0; }
 .im01-tools [data-route="support"] svg { width: 24px; height: 24px; stroke-width: 1.5; }
 
-.im-settings button {display:flex;align-items:center;justify-content:space-between;width:100%;font:var(--type-title-s-emphasis);color:inherit;background:transparent;border:0;padding:4px 0 8px}
-.im-settings i {width:44px;height:26px;border-radius:20px;background:#99999e;display:flex;padding:3px;flex-shrink:0}
-.im-settings i::after {content:"";display:block;border-radius:50%;background:white;width:20px;height:20px}
-.im-settings [aria-checked="true"] i {background:#177a63;justify-content:flex-end}
-.im-settings p {margin:4px 0;font:var(--type-body-s-regular);color:var(--muted-foreground)}
 .im01-cup-tools a {text-decoration:none}
+
+/* Last freeze is a separate target above the existing primary cup action. */
+.icecream-overview .cup-grid:has(.last-freeze) .cup-card {
+  min-height: 190px;
+  padding: 13px 12px;
+  gap: 8px;
+}
+.icecream-overview .cup-grid:has(.last-freeze) .cup-card-action { min-height: 34px; }
+.last-freeze {
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  min-height: 44px;
+  text-align: left;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 19px;
+}
+.last-freeze strong {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--colors-brands-family-700);
+}
+.last-freeze strong span { font-size: 19px; }
+.last-freeze-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(26 16 23 / 39%);
+}
+.manual-summary {
+  width: 100%;
+  max-height: 95%;
+  overflow: auto;
+  border-radius: 26px 26px 0 0;
+  background: var(--card);
+  color: var(--foreground);
+  padding: 10px 20px max(29px, env(safe-area-inset-bottom));
+  font-size: 14px;
+}
+.manual-summary::before {
+  content: ""; display: block; width: 36px; height: 4px;
+  margin: 0 auto 15px; background: var(--border); border-radius: 9px;
+}
+.manual-summary header, .summary-timeline > div, .summary-duration {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.manual-summary header { margin-bottom: 20px; }
+.manual-summary h2 { margin: 0; font-size: 19px; }
+.summary-close {
+  color: inherit; font-size: 21px; background: var(--background);
+  border: 0; border-radius: 50%; width: 32px; height: 32px;
+}
+.summary-cup { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.summary-cup b { overflow-wrap: anywhere; }
+.summary-cup small {
+  flex: none; background: var(--background); color: var(--muted-foreground);
+  font-size: 12px; padding: 3px 8px; border-radius: 9px;
+}
+.summary-timeline { position: relative; padding-left: 20px; margin-top: 10px; }
+.summary-timeline::before {
+  content: ""; position: absolute; left: 5px; top: 25%; bottom: 25%;
+  width: 1px; background: var(--border);
+}
+.summary-timeline > div, .summary-duration { padding: 13px 0; color: var(--muted-foreground); }
+.summary-timeline > div::before {
+  content: ""; position: absolute; left: 0; width: 10px; height: 10px;
+  border: 2px solid var(--colors-brands-family-700); border-radius: 50%; background: var(--card);
+}
+.summary-timeline > div:last-child::before { background: var(--colors-brands-family-700); }
+.summary-timeline b, .summary-duration b { font-weight: 500; color: var(--foreground); }
+.summary-duration { border-top: 1px solid var(--border); margin-top: 5px; }
+.manual-summary p { margin: 16px 0 19px; font-size: 13px; line-height: 21px; color: var(--muted-foreground); }
+.manual-summary .button { min-height: 46px; font-size: 15px; }
+
+/* Active and elapsed manual timers share the cup summary sheet. */
+.last-freeze-layer + .confirmation-backdrop { z-index: 31; }
+.summary-cup .status-pill { margin-left: auto; flex-shrink: 0; }
+.manual-summary .timer-hero {
+  margin: 18px 0 8px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: color-mix(in srgb, #25956e 8%, var(--card));
+  color: var(--colors-brands-family-700);
+}
+.timer-hero strong {
+  display: block;
+  font-size: 32px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+.timer-track { background: #25735b25; height: 4px; border-radius: 9px; overflow: hidden; margin-top: 10px; }
+.timer-track i { display: block; height: 100%; background: #25735b; }
+.is-running .summary-timeline > div:first-child::before { background: var(--colors-brands-family-700); }
+.is-running .summary-timeline > div:last-child::before { background: var(--card); }
+.manual-guide { display: block; margin: 0 auto 8px; min-height: 44px; background: none; border: 0; font-size: 14px; font-weight: 600; color: var(--colors-brands-family-700); }
+.manual-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.manual-actions .button:first-child { color: #b63736; }
