@@ -1341,7 +1341,7 @@ function renderIcecreamMine() {
 
 function freezingBatchRows() {
   return freezingTasks().map((batch) => `<button class="current-batch-row im01-freeze-list-row" type="button" ${freezeTaskRoute(batch)}>
-    <span class="current-batch-copy"><strong>${escapeHtml(batchDisplayName(batch))}</strong><small>${T("预计冷冻完成","Expected freeze end")} ${formatCompactTime(batch.freezeEndsAt)}</small></span>
+    <span class="current-batch-copy"><strong class="task-title"><span>${escapeHtml(batchDisplayName(batch))}</span><em>${T("冷冻中","Freezing")}</em></strong><small>${T("预计冷冻完成","Expected freeze end")} ${formatCompactTime(batch.freezeEndsAt)}</small></span>
     <span class="current-batch-chevron" aria-hidden="true">›</span>
   </button>`).join("");
 }
@@ -4419,9 +4419,6 @@ if(!demoStorage.getItem(previewKey)&&account==='A'){
 }
 persist()
 const icon='<span class="ab-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M10 2.5h4M12 3v3m0 4v4l3 2m3-8 1.6-1.6"/></svg></span>'
-function guideFor(r){
- return '<button class="ab-guide" data-seen="'+escapeHtml(r.id)+'" '+(r.manual?'data-action="open-support-guide" data-value="5"':freezeTaskRoute(r))+'>'+T('查看上机指引','View machine guide')+'</button>'
-}
 function rows(type,limit){
  const now=Date.now()
  const running=type==='recipe'?[]:freezingTasks().filter(r=>(r.manual||r.manualCupId)&&r.freezeEndsAt>now).reverse()
@@ -4432,8 +4429,7 @@ function rows(type,limit){
   return `<div class="ab-row${active?' ab-active':''}">
    <button ${target}>${active||r.manual?icon:recordThumbnail(r)}
    <span><b>${escapeHtml(batchDisplayName(r))}${active?`<em>${T('冷冻中','Freezing')}</em>`:''}</b>
-   <small>${active?T('预计冷冻完成','Expected end'):T('冷冻结束','Freeze ended')}　${formatCompactTime(active?r.freezeEndsAt:r.endedAt)}</small></span><span class="chevron">›</span></button>
-   ${active?'':guideFor(r)}</div>`
+   <small>${active?T('预计冷冻完成','Expected end'):T('冷冻结束','Freeze ended')}　${formatCompactTime(active?r.freezeEndsAt:r.endedAt)}</small></span><span class="chevron">${!active?`<span class="guide-label">${T('查看上机指引','View machine guide')}</span>`:''}›</span></button></div>`
  }).join('')
  return '<div class="card ab-list">'+(content||'<p class="result-summary">'+(type==='recipe'?T('冷冻结束后，记录会显示在这里。','Records appear after freezing ends.'):T('暂无记录','No records yet'))+'</p>')+'</div>'
 }
