@@ -4457,8 +4457,9 @@ function recordPanel({type,running,items},limit){
 function tabs(){
  return '<div class="ab-tabs">'+['all','live','done'].map((k,i)=>`<button data-filter="${k}" aria-pressed="${group===k}">${[T('全部','All'),T('冷冻中','Freezing'),T('冷冻结束','Ended')][i]}</button>`).join('')+'</div>'
 }
+const RECORD_HOME_LIMIT=5
 function overview(){
- const limit=5
+ const limit=RECORD_HOME_LIMIT
  const all=filteredRecords('all')
  const items=group==='live'?all.running:group==='done'?all.items.slice(all.running.length):all.items
  const records={...all,type:group,items}
@@ -4502,7 +4503,21 @@ document.addEventListener('click',e=>{
  sessionStorage.setItem(previewKey,group)
  if(d.timerChange){e.stopPropagation();return changeRunningTimer(el)}
  if(d.running){e.stopPropagation();return openRunningTimer(d.running)}
- if(d.filter){e.stopPropagation();repaint()}
+ if(d.filter){
+   e.stopPropagation()
+   const section=el.closest('.ab-section')
+   if(!section)return repaint()
+   const scroll=section.closest('.mobile-scroll')
+   const top=scroll.scrollTop
+   // Reserve only the space needed to keep the tab bar at the same viewport position.
+   const remaining=scroll.scrollHeight-scroll.clientHeight-top
+   section.style.minHeight=Math.max(0,Math.ceil(section.getBoundingClientRect().height-remaining))+'px'
+   for(const tab of section.querySelectorAll('[data-filter]')){
+    tab.setAttribute('aria-pressed',String(tab.dataset.filter===group))
+   }
+   section.querySelector('.ab-list').outerHTML=recordPanel(filteredRecords(group),RECORD_HOME_LIMIT)
+   scroll.scrollTop=top
+ }
 },true)
 let pending=new Set(preview.manual.filter(r=>r.freezeEndsAt>Date.now()).map(r=>r.id))
 setInterval(()=>{
