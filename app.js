@@ -166,6 +166,21 @@ if (resolveLegacyRoute(initialRoute) !== initialRoute) {
   window.history.replaceState(null, "", `#${resolveLegacyRoute(initialRoute)}`);
 }
 const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+// Ignore session history from a previous installation, including suspended tabs.
+const generation = saved.deviceGeneration || 0;
+const navigationKey = STORAGE_KEY + "-navigation";
+const timerStoreKey = STORAGE_KEY + "-timers";
+const filterKey = timerStoreKey + "-filter";
+const sessionGenerationKey = STORAGE_KEY + "-session-generation";
+if (Number(sessionStorage.getItem(sessionGenerationKey)) !== generation) {
+  sessionStorage.removeItem(navigationKey);
+  sessionStorage.removeItem(filterKey);
+  sessionStorage.setItem(sessionGenerationKey, String(generation));
+}
+function isCurrentDevice() {
+  const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  return (stored.deviceGeneration || 0) === generation;
+}
 if (saved.cupDefinitions) {
   Object.keys(CUP_DEFINITIONS).forEach((id) => delete CUP_DEFINITIONS[id]);
   Object.assign(CUP_DEFINITIONS, saved.cupDefinitions);
@@ -208,7 +223,7 @@ const state = {
   recordId: "",
   expandedRecordRecipes: new Set(),
   deviceAdded: saved.deviceAdded ?? Boolean(saved.cupRuntime),
-  memberId: "mia",
+  memberId: generation ? "" : "mia",
   memberProfiles: saved.memberProfiles || [
     {id: "mia", name: "Mia", allergens: ["peanut"], preference: "", age: "12–24"},
     {id: "hui", name: "Lucky", allergens: ["peanut"], preference: "", age: "2+"},
@@ -218,7 +233,7 @@ const state = {
   cup: CUP_DEFINITIONS[saved.cup] ? saved.cup : Object.keys(CUP_DEFINITIONS)[0],
   timerCup: CUP_DEFINITIONS[saved.timerCup] ? saved.timerCup : Object.keys(CUP_DEFINITIONS)[0],
   cupTimers: saved.cupTimers && typeof saved.cupTimers === "object" && !Array.isArray(saved.cupTimers) ? saved.cupTimers : {},
-  member: saved.member || "mia",
+  member: saved.member ?? (generation ? "" : "mia"),
   selectedMemberIds: Array.isArray(saved.selectedMemberIds) ? saved.selectedMemberIds : [saved.member || "mia"],
   favorite: saved.favorite ?? true,
   favoriteRecipes: saved.favoriteRecipes || (saved.favorite === false ? [] : [0]),
@@ -249,7 +264,7 @@ let navigationTrail = [];
 let navigationCurrent = null;
 let navigationRestoring = false;
 try {
-  const navigation = JSON.parse(sessionStorage.getItem(`${STORAGE_KEY}-navigation`) || "null");
+  const navigation = JSON.parse(sessionStorage.getItem(navigationKey) || "null");
   if (navigation?.current?.route === state.route && Array.isArray(navigation.trail)) {
     navigationTrail = navigation.trail;
     navigationCurrent = navigation.current;
@@ -276,9 +291,11 @@ function formatCompactTime(value) {
 }
 
 function saveState() {
+  if (!isCurrentDevice()) return;
   localStorage.setItem(
     STORAGE_KEY,
     JSON.stringify({
+      deviceGeneration: generation,
       lang: state.lang,
       theme: state.theme,
       portion: state.portion,
@@ -388,14 +405,19 @@ function requestTimerPermission() {
   } catch { /* Unsupported browsers still run the timer. */ }
 }
 
+const activeNotices = new Set();
 function notifyEnd(task, name, manual = false) {
+  if (!isCurrentDevice()) return;
   if (window.Notification?.permission !== "granted") return;
   try {
     const tag = STORAGE_KEY + "-" + task.id + "-" + (task.endsAt || task.freezeEndsAt);
     const notice = new Notification(T("冷冻时间已到", "Freeze timer ended"), {
       tag, body: name + T(" · 请确认食材已完全冻实", " · Check that the mixture is fully frozen")
     });
+    activeNotices.add(notice);
+    notice.onclose = () => activeNotices.delete(notice);
     notice.onclick = () => {
+      if (!isCurrentDevice()) return notice.close();
       window.focus();
       if (manual) { supportGuideIndex = 5; navigate("support-guide"); }
       else { state.selectedBatchId = task.id; navigate("freeze-countdown"); }
@@ -3185,10 +3207,20 @@ function renderControls() {
   document.documentElement.classList.toggle("dark", state.theme === "dark");
 }
 
+const routesWithoutDevice = new Set([
+  "home", "devices", "devices-empty", "device-product", "add-device", "add-icecream", "community", "mine"
+]);
 function render() {
-  if(!state.deviceAdded && ["icecream","icecream-mine","records","record-detail","freeze-countdown","freeze-tasks","cup-timer","make-recipe","make-portion"].includes(state.route)){
-    state.route="devices"
-    window.history.replaceState(null,"","#devices")
+  const needsDevice = generation
+    ? !routesWithoutDevice.has(state.route)
+    : ["icecream", "icecream-mine", "records", "record-detail", "freeze-countdown",
+       "freeze-tasks", "cup-timer", "make-recipe", "make-portion"].includes(state.route);
+  if (!state.deviceAdded && needsDevice) {
+    state.route = "devices";
+    navigationTrail = [];
+    navigationCurrent = null;
+    navigationRestoring = false;
+    window.history.replaceState(null, "", "#devices");
   }
   activeConfirmation = null;
   if (state.route === "task-detail") state.route = cupTarget();
@@ -3265,7 +3297,7 @@ function navigationFrame() {
 
 function saveNavigation() {
   try {
-    sessionStorage.setItem(`${STORAGE_KEY}-navigation`, JSON.stringify({ current: navigationCurrent, trail: navigationTrail }));
+    sessionStorage.setItem(navigationKey, JSON.stringify({ current: navigationCurrent, trail: navigationTrail }));
   } catch {}
 }
 
@@ -3853,6 +3885,7 @@ function activateElement(element) {
     return;
   }
   if (action === "add-device") {
+    if (!isCurrentDevice()) return returnToDeviceList();
     if(!state.deviceAdded){
       clearIm01MakingData()
       tourStep=0
@@ -4224,7 +4257,21 @@ if (startNewBatchFromLink) {
   navigationRestoring = true;
 }
 // Same-origin demo tabs share account data, never navigation or unsaved form values.
+function returnToDeviceList(showRemoval = false) {
+  for (const notice of activeNotices) notice.close();
+  activeNotices.clear();
+  pending.clear();
+  sessionStorage.removeItem(navigationKey);
+  sessionStorage.removeItem(filterKey);
+  // Reinitialize all in-memory drafts, timers and route state from the clean snapshot.
+  history.replaceState({ showRemoval }, "", "#devices");
+  location.reload();
+}
+window.addEventListener("pageshow", event => {
+  if (event.persisted && !isCurrentDevice()) returnToDeviceList();
+});
 window.addEventListener("storage", event => {
+  if (event.key === STORAGE_KEY && !isCurrentDevice()) return returnToDeviceList();
   if (event.key === timerStoreKey && event.newValue) {
     Object.assign(timerStore, JSON.parse(event.newValue));
     pending = new Set(timerStore.manual.filter(r=>r.freezeEndsAt>Date.now()).map(r=>r.id));
@@ -4256,15 +4303,32 @@ const tourKey=STORAGE_KEY+'-intro'
 let tourStep=0
 app.addEventListener('click',e=>{
  if(!e.target.closest('[data-remove-im01]'))return
- showConfirmationDialog({title:T('删除冰淇淋机 IM01？','Delete ice cream maker IM01?'),description:T('删除设备将停止所有冷冻计时，并清除这台冰淇淋机的全部制作记录。重新添加后无法恢复。','All freezer timers will stop and all making records for this device will be permanently deleted.'),confirmLabel:['删除','Delete'],variant:'danger',onConfirm:()=>{
- clearIm01MakingData()
- localStorage.removeItem(tourKey)
- state.deviceAdded=false
- saveState()
- navigate('devices')
- showToast('已删除设备','Device removed')
- }})
+ showConfirmationDialog({
+   title: T("删除冰淇淋机 IM01？", "Delete ice cream maker IM01?"),
+   description: T(
+     "删除后将停止所有计时和提醒，并清空这台设备的全部数据，包括杯子、制作记录、收藏、浏览及搜索历史。重新添加后无法恢复。",
+     "All timers and reminders will stop. All data for this device, including cups, records, favorites, browsing and search history, will be permanently deleted."
+   ),
+   confirmLabel: ["删除", "Delete"], variant: "danger",
+   onConfirm: deleteIm01Device
+ })
 })
+
+function deleteIm01Device() {
+  if (!state.deviceAdded || !isCurrentDevice()) return;
+  // Replace, never merge, the account snapshot. Explicit empty values suppress demo samples.
+  const emptyDevice = {
+    lang: state.lang, theme: state.theme,
+    deviceAdded: false, deviceGeneration: generation + 1,
+    cupDefinitions: {}, favorite: false, favoriteRecipes: [],
+    memberProfiles: [], selectedMemberIds: [], prepSteps: []
+  };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(emptyDevice));
+  localStorage.removeItem(timerStoreKey);
+  localStorage.removeItem(tourKey);
+  returnToDeviceList(true);
+}
+
 function mountTour(){
  app.querySelector('.intro-mask')?.remove()
  if(state.route!=='icecream'||localStorage.getItem(tourKey)!=='pending')return
@@ -4319,7 +4383,7 @@ function mountTour(){
  next.focus({preventScroll:true})
  }
  function finish(){
- localStorage.setItem(tourKey,'done')
+ if (isCurrentDevice()) localStorage.setItem(tourKey,'done')
  overlay.remove()
  page.inert=false
  page.querySelector(entries[tourStep][0])?.focus({preventScroll:true})
@@ -4328,11 +4392,12 @@ function mountTour(){
  draw()
 }
 window.addEventListener('resize',()=>{if(app.querySelector('.intro-mask'))mountTour()})
-const timerStoreKey=STORAGE_KEY+'-timers', hour=3600000
-const filterKey=timerStoreKey+'-filter'
+const hour=3600000
 let group=sessionStorage.getItem(filterKey)||'all'
 const timerStore=JSON.parse(localStorage.getItem(timerStoreKey)||'null')||{manual:[],seen:[],count:0}
-function persist(){localStorage.setItem(timerStoreKey,JSON.stringify(timerStore))}
+function persist() {
+  if (isCurrentDevice()) localStorage.setItem(timerStoreKey, JSON.stringify(timerStore));
+}
 function manual(id,name,end){
  return {manual:true,id,recipeZh:name,recipeEn:name,frozenAt:new Date(end-24*hour).toISOString(),freezeEndsAt:end,endedAt:new Date(end).toISOString()}
 }
@@ -4457,6 +4522,10 @@ setInterval(()=>{
 refreshCupFreezeCountdowns(false);
 refreshManualTimers(false, false);
 render();
+if (history.state?.showRemoval && !state.deviceAdded) {
+  history.replaceState(null, "", "#devices");
+  showToast("已删除设备", "Device removed");
+}
 setInterval(() => {
   refreshCupFreezeCountdowns();
   refreshManualTimers();
